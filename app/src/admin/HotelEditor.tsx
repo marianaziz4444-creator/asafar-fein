@@ -176,8 +176,8 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
   return (
     <>
       {back}
-      <div className="mt-1 mb-5 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl">{loaded.row?.name ?? 'فندق جديد'}</h1>
+      <div className="sticky top-0 z-10 mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-soft py-2">
+        <h1 className="text-2xl md:text-3xl">{loaded.row?.name ?? 'فندق جديد'}</h1>
         <div className="flex flex-wrap items-center gap-3">
           {note}
           <button type="button" onClick={() => setPreview(!preview)} className={`${button.outline} cursor-pointer`}>

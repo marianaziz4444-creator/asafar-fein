@@ -40,7 +40,7 @@ export function Checklist({ hotel, problems, dirty, role, onChanged }: Props) {
   }
 
   return (
-    <section aria-labelledby="checklist" className="rounded-block bg-white p-5 md:p-7 lg:sticky lg:top-6">
+    <section aria-labelledby="checklist" className="rounded-block bg-white p-5 md:p-7 lg:sticky lg:top-24">
       <h2 id="checklist" className="text-xl">قبل ما ينزل</h2>
       {!hotel ? (
         <p className="mt-2">احفظ الفندق الأول، وهنقولك ناقصه إيه.</p>

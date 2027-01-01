@@ -99,7 +99,6 @@ try {
   await fill('تاريخ المصدر ده', today);
   await page.getByRole('button', { name: /حطه في المعلومات/ }).click();
   await save();
-  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/editor.png`, fullPage: true });
   await page.getByLabel(/قارنت الاسم والمكان/).check();
   await page.getByRole('button', { name: 'أكّد الفندق' }).click();
   await page.getByText('مسودة، اتأكدنا منه').waitFor();
@@ -108,7 +107,6 @@ try {
 
   await page.getByRole('button', { name: 'شوفه قبل ما ينزل' }).click();
   await page.getByText('فيه إيه في الفندق؟').waitFor();
-  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/preview.png`, fullPage: true });
   await page.reload();
   await page.getByLabel('المنطقة').waitFor();
   if ((await page.getByLabel('المنطقة').inputValue()) !== 'نبق') throw new Error('The saved hotel did not come back.');
