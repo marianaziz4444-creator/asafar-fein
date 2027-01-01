@@ -1,0 +1,43 @@
+name: Backup test
+# Started by hand. Uses the SUPABASE_DB_PASSWORD repository secret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: backup-test
+jobs:
+  backup-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: postgres:17
+    services:
+      target:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: throwaway
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      PGPORT: 5432
+      PGUSER: postgres.opzlaetwdjvpnxhcafwl
+      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PGDATABASE: postgres
+      PGSSLMODE: require
+      PGCONNECT_TIMEOUT: 10
+      TARGET_URL: postgresql://postgres:throwaway@target:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the database address
+        shell: bash
+        run: |
+          [ -n "$PGPASSWORD" ] || { echo "::error::The SUPABASE_DB_PASSWORD secret is missing."; exit 1; }
+          for host in aws-0-eu-west-2.pooler.supabase.com aws-1-eu-west-2.pooler.supabase.com; do
+            if PGHOST=$host psql -X -Atc 'select 1' > /dev/null; then
+              echo "PGHOST=$host" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "::error::Could not connect. Check the password in the secret."
+          exit 1
+      - name: Back up, restore and compare
+        run: bash scripts/backup-test.sh
