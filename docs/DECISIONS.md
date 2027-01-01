@@ -53,6 +53,14 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | P-16 | Build in the real-photo direction: aerial beach hero, white sections, navy text, fuchsia for actions, sky-blue hotel sheet | Follows the owner's two references, sent again on 1 January 2027 with a request for that mood; hotels without photos show the logo's float and a camera label. See 05-DESIGN.md | M1 |
 | P-17 | Use the whole logo artwork, including the float, with its yellow background removed | Asked for by the owner; the header is 116px high so the name stays readable | M1 |
 
+### Technical choices made while building (tell the owner if they start to cost anything)
+
+| ID | Choice | Why | Applies from |
+|---|---|---|---|
+| T-01 | The admin pages talk to Supabase directly. Permissions and publishing rules live in the database, not in separate server endpoints | One place to enforce and test the rules, no secret key on the website, and no dependence on Cloudflare's 10 ms limit. Refines 03-ARCHITECTURE.md | M2 |
+| T-02 | An editor can change drafts only. Anything published, verified or suspended is changed by the owner | Otherwise an editor could change a public page without review | M2 |
+| T-03 | Hotels are archived, never deleted | Keeps the history complete | M2 |
+
 ## 3. Open questions
 
 Development can start with the default, except where the last column says it blocks something.

@@ -30,7 +30,7 @@ Admin ───> Server logic: permissions, validation, publishing rules
 | Comparison | Same public list, selection read from the page address |
 | Favourites | Browser storage, checked against the public list |
 | Report form and booking-click events | Small server endpoints with rate limits |
-| Admin | Runs mainly in the browser, calling small server endpoints that check permissions; never cached or indexed |
+| Admin | Runs in the browser and calls the database directly; the database checks the two-step sign-in, the role and the publishing rules on every request (T-01). Never indexed |
 
 The public list contains only verified, published Egyptian hotels and is filtered on the server, so the PRD's server-side rule (FR-025) still holds. Move search to PostgreSQL when the list slows mobile pages, or at about 200 hotels, whichever comes first.
 

@@ -55,6 +55,15 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 
 **The M1 build is complete.** Still open from its content track, for the owner: contacting shortlisted hotels for photos and corrections.
 
+### M2 progress
+
+- [x] Part 1 built: hotel tables, roles, evidence and publishing rules, change log, two-step sign-in, a read-only hotel list. Tested against a real Supabase on GitHub.
+- [ ] Part 1 switched on: migrations applied, key added, first owner created
+- [ ] Part 2: add and edit a hotel with its facts and sources; checklist; preview
+- [ ] Part 3: publish and suspend from the admin, with the site rebuilt from the database
+- [ ] Part 4: photos; regular private backups
+- [ ] The 3 verified hotels entered
+
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
 
 M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
