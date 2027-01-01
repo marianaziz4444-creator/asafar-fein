@@ -34,8 +34,7 @@ jobs:
           psql "$DB_URL" -Atc 'select private.make_first_owner()'
           cd app
           npm ci --silent
-          npm install --silent --no-save playwright@1.60.0
-          npx playwright install --with-deps --only-shell chromium > /dev/null
+          npm install --silent --no-save playwright-core@1.60.0
           NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY" npm run build > /dev/null
           node scripts/admin-e2e.mjs
   apply:

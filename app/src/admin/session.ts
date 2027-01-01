@@ -10,6 +10,12 @@ export type Step =
   | { name: 'not-admin' }
   | { name: 'in'; role: Role };
 
+/** The QR code arrives as raw SVG, which an image address can only hold when encoded. */
+function asImage(qr: string): string {
+  const start = qr.indexOf('<svg');
+  return start < 0 ? qr : `data:image/svg+xml,${encodeURIComponent(qr.slice(start))}`;
+}
+
 /** Works out the next step from the saved session. Throws on network or server errors. */
 export async function currentStep(db: SupabaseClient): Promise<Step> {
   const { data: session, error: sessionError } = await db.auth.getSession();
@@ -36,7 +42,7 @@ export async function currentStep(db: SupabaseClient): Promise<Step> {
       friendlyName: 'Authenticator',
     });
     if (enrollError) throw enrollError;
-    return { name: 'enroll', factorId: added.id, qr: added.totp.qr_code, secret: added.totp.secret };
+    return { name: 'enroll', factorId: added.id, qr: asImage(added.totp.qr_code), secret: added.totp.secret };
   }
 
   const { data: admin, error } = await db

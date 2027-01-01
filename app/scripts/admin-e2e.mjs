@@ -4,7 +4,7 @@ import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 
 const { E2E_EMAIL: email, E2E_PASSWORD: password } = process.env;
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', woff2: 'font/woff2' };
@@ -26,7 +26,7 @@ function totp(secret, at = Date.now()) {
   return String((hash.readUInt32BE(offset) & 0x7fffffff) % 1e6).padStart(6, '0');
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' }); // already on GitHub's machines;
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   page.on('pageerror', (e) => { throw e; });
@@ -50,6 +50,8 @@ try {
   // Leaving halfway must not lock the person out.
   await page.reload();
   await title('فعّل التحقق بخطوتين');
+  const drawn = await page.getByAltText('كود الإضافة لتطبيق التحقق').evaluate((img) => img.decode().then(() => img.naturalWidth > 0, () => false));
+  if (!drawn) throw new Error('The QR code is not visible.');
   const secret = await page.locator('details code').textContent();
   await enter(totp(secret, Date.now() - 3600_000));
   await page.getByText(/الكود غلط أو وقته خلص/).waitFor();
