@@ -6,7 +6,8 @@ import { button } from '@/components/button';
 import { supabase } from './client';
 import type { HotelRow } from './form';
 import { PUBLICATION, REQUIREMENTS, VERIFICATION } from './labels';
-import { explain, type Role } from './session';
+import { PublishPanel } from './PublishPanel';
+import { explain, notReady, type Role } from './session';
 
 interface Props {
   hotel?: HotelRow;
@@ -34,7 +35,7 @@ export function Checklist({ hotel, problems, dirty, role, onChanged }: Props) {
       p_identity_matched: matched,
       p_reason: '',
     });
-    if (problem) setError(problem.message === 'not ready' ? 'الإثبات لسه ناقص. راجعه واحفظ تاني.' : explain(problem));
+    if (problem) setError(notReady(problem) ? 'الإثبات لسه ناقص. راجعه واحفظ تاني.' : explain(problem));
     else await onChanged();
     setBusy(false);
   }
@@ -81,7 +82,7 @@ export function Checklist({ hotel, problems, dirty, role, onChanged }: Props) {
             </div>
           )}
           {error && <p role="alert" className="mt-3 font-medium text-error">{error}</p>}
-          <p className="mt-5 text-[15px] text-muted">الصور مش شرط. زرار النشر لسه بيتعمل، فالفندق مش هيظهر على الموقع دلوقتي.</p>
+          <PublishPanel key={hotel.publication} hotel={hotel} problems={problems} dirty={dirty} role={role} onChanged={onChanged} />
         </>
       )}
     </section>

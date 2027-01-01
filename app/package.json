@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "hotels": "node scripts/fetch-hotels.mjs",
+    "dev": "npm run hotels && next dev",
+    "build": "npm run hotels && next build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "check:output": "node scripts/check-output.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:output"
+    "check": "npm run hotels && npm run typecheck && npm run lint && npm test && next build && npm run check:output"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^6.0.1",

@@ -1,11 +1,14 @@
 // Signs in to the admin with a real local Supabase: password, two-step setup,
 // sign out, sign in again. Used by .github/workflows/database.yml.
+import { exec } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
 
+const run = promisify(exec);
 const { E2E_EMAIL: email, E2E_PASSWORD: password } = process.env;
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', woff2: 'font/woff2' };
 
@@ -110,8 +113,41 @@ try {
   await page.reload();
   await page.getByLabel('المنطقة').waitFor();
   if ((await page.getByLabel('المنطقة').inputValue()) !== 'نبق') throw new Error('The saved hotel did not come back.');
+
+  // Publish it, build the site from the database, then take it down again.
+  const published = () => JSON.parse(readFileSync('src/data/hotels.json', 'utf8')).map((h) => h.slug).join();
+  await page.getByLabel(/قريت الوصف/).check();
+  await page.getByLabel(/شوفت الصفحة/).check();
+  await page.getByRole('button', { name: 'انشر الفندق' }).click();
+  await page.getByText('بينزل على الموقع.').waitFor();
+  await run('npm run build');
+  if (published() !== 'demo-hotel') throw new Error('The published hotel did not reach the build.');
+  await page.reload();
+  await page.getByText('ظاهر على الموقع دلوقتي.').waitFor();
+  const visitor = await browser.newPage();
+  await visitor.goto('http://localhost:4300/hotels/demo-hotel/');
+  await visitor.getByRole('heading', { name: 'فندق النموذج' }).waitFor();
+
+  await fill('وصف الفندق', 'قصير');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await page.getByText(/هينقّصه شرط/).waitFor();
+  await page.reload();
+  await fill('ليه هتوقّفه؟', 'سبب تجريبي');
+  await page.getByRole('button', { name: 'وقّف الفندق' }).click();
+  await page.getByText('بيتشال من الموقع.').waitFor();
+  await run('npm run build');
+  if (published() !== '') throw new Error('The suspended hotel is still in the build.');
+  if ((await visitor.goto('http://localhost:4300/hotels/demo-hotel/')).status() !== 404) throw new Error('The suspended hotel still has a page.');
+  await page.reload();
+  await page.getByText('مش ظاهر على الموقع.').waitFor();
+  await page.getByText('سجل التغييرات').click();
+  await page.getByText('السبب: سبب تجريبي').waitFor();
+
   await page.getByRole('link', { name: 'كل الفنادق' }).click();
   await title('الفنادق');
+  await fill('لينك Deploy Hook', 'https://example.com/not-a-hook');
+  await page.getByRole('button', { name: 'وصّل الموقع' }).click();
+  await page.getByText(/ده مش لينك Deploy Hook/).waitFor();
   await page.getByRole('link', { name: 'فندق النموذج' }).waitFor();
 
   await page.getByRole('button', { name: 'خروج' }).click();
@@ -122,7 +158,7 @@ try {
   await page.waitForTimeout(30000 - (Date.now() % 30000) + 500);
   await enter(totp(secret));
   await title('الفنادق');
-  console.log('OK: two-step sign-in and adding a hotel work from start to finish.');
+  console.log('OK: two-step sign-in, adding, publishing and suspending a hotel work from start to finish.');
 } finally {
   await browser.close();
   server.close();

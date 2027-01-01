@@ -54,6 +54,9 @@ export async function currentStep(db: SupabaseClient): Promise<Step> {
   return admin ? { name: 'in', role: admin.role } : { name: 'not-admin' };
 }
 
+/** Hotel rules refused a change; the database lists what is missing. */
+export const notReady = (error: unknown) => (error as { message?: string } | null)?.message === 'not ready';
+
 const MESSAGES: Record<string, string> = {
   invalid_credentials: 'الإيميل أو كلمة السر غلط.',
   email_not_confirmed: 'الإيميل ده لسه ما اتأكدش.',

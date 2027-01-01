@@ -16,5 +16,5 @@ export function AdminPages({ role }: { role: Role }) {
   const id = /^#\/hotel\/([0-9a-f-]{36})$/.exec(route)?.[1];
   if (route === '#/new') return <HotelEditor key="new" role={role} />;
   if (id) return <HotelEditor key={id} id={id} role={role} />;
-  return <HotelList />;
+  return <HotelList role={role} />;
 }

@@ -7,7 +7,8 @@ import type { Hotel } from '@/domain/hotel';
 import { CITY_NAMES } from '@/lib/text';
 import { supabase } from './client';
 import { PUBLICATION, VERIFICATION } from './labels';
-import { explain } from './session';
+import { RebuildCard } from './RebuildCard';
+import { explain, type Role } from './session';
 
 interface Row extends Pick<Hotel, 'city' | 'area' | 'name' | 'verification' | 'publication'> {
   id: string;
@@ -15,7 +16,7 @@ interface Row extends Pick<Hotel, 'city' | 'area' | 'name' | 'verification' | 'p
 
 const TARGET_PER_CITY = 10;
 
-export function HotelList() {
+export function HotelList({ role }: { role: Role }) {
   const [rows, setRows] = useState<Row[]>();
   const [error, setError] = useState('');
 
@@ -38,6 +39,8 @@ export function HotelList() {
   if (error) return <p role="alert">{error}</p>;
   if (!rows) return <p role="status">ثواني، بنجيب الفنادق…</p>;
 
+  const current = rows.filter((h) => h.publication !== 'archived');
+  const archived = rows.filter((h) => h.publication === 'archived');
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -57,23 +60,36 @@ export function HotelList() {
           </div>
         ))}
       </dl>
-      {rows.length === 0 ? (
+      {role === 'owner' && <RebuildCard />}
+      {current.length === 0 ? (
         <p className="mt-6 rounded-card bg-white p-5">مفيش فنادق لسه.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-line rounded-card bg-white px-5">
-          {rows.map((hotel) => (
-            <li key={hotel.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">
-              <span>
-                <a href={`#/hotel/${hotel.id}`} className="inline-flex min-h-11 items-center font-semibold underline">{hotel.name}</a>
-                <span className="block text-[15px] text-muted">
-                  {[hotel.area, CITY_NAMES[hotel.city]].filter(Boolean).join('، ')}
-                </span>
-              </span>
-              <span className="text-[15px]">{PUBLICATION[hotel.publication]}، {VERIFICATION[hotel.verification]}</span>
-            </li>
-          ))}
-        </ul>
+        <Rows rows={current} />
+      )}
+      {archived.length > 0 && (
+        <details className="mt-6">
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium">في الأرشيف ({archived.length})</summary>
+          <Rows rows={archived} />
+        </details>
       )}
     </>
+  );
+}
+
+function Rows({ rows }: { rows: Row[] }) {
+  return (
+    <ul className="mt-6 divide-y divide-line rounded-card bg-white px-5">
+      {rows.map((hotel) => (
+        <li key={hotel.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">
+          <span>
+            <a href={`#/hotel/${hotel.id}`} className="inline-flex min-h-11 items-center font-semibold underline">{hotel.name}</a>
+            <span className="block text-[15px] text-muted">
+              {[hotel.area, CITY_NAMES[hotel.city]].filter(Boolean).join('، ')}
+            </span>
+          </span>
+          <span className="text-[15px]">{PUBLICATION[hotel.publication]}، {VERIFICATION[hotel.verification]}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

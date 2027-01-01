@@ -12,7 +12,8 @@ import { supabase } from './client';
 import { FactFields } from './FactFields';
 import { Field, Section } from './fields';
 import { suggestSlug, toFactRows, toForm, toHotel, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow } from './form';
-import { explain, type Role } from './session';
+import { History } from './History';
+import { explain, notReady, type Role } from './session';
 
 const AREAS: Record<City, string[]> = {
   hurghada: ['سهل حشيش', 'مكادي باي', 'وسط الغردقة', 'الممشى السياحي', 'الدهار', 'السقالة', 'الأحياء'],
@@ -147,6 +148,8 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
       const text =
         reason === 'changed elsewhere'
           ? 'الفندق ده اتغيّر من مكان تاني وإنت فاتحه. انسخ تعديلاتك وافتحه من جديد.'
+          : notReady(error)
+            ? 'الفندق منشور، والتعديل ده هينقّصه شرط من شروط النشر. كمّل الناقص، أو وقّف الفندق الأول.'
           : code === '23505'
             ? 'فيه فندق تاني بنفس العنوان في اللينك. غيّره وجرّب تاني.'
             : explain(error);
@@ -256,6 +259,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
             <Section title="ملاحظات ليك" intro="ما بتظهرش للزوار.">
               <div className="md:col-span-2"><Field label="الملاحظات" value={form.notes} onChange={set('notes')} rows={3} maxLength={3000} /></div>
             </Section>
+            {loaded.row && <History key={loaded.row.updated_at} hotel={loaded.row.id} />}
           </fieldset>
           <Checklist hotel={loaded.row} problems={loaded.problems} dirty={dirty} role={role} onChanged={async () => show(await load(id))} />
         </div>

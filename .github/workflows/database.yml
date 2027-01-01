@@ -3,7 +3,7 @@ name: Database
 # database; it runs only when started by hand from main, after the tests pass.
 on:
   push:
-    paths: [supabase/**, app/src/admin/**, app/scripts/admin-e2e.mjs, app/package-lock.json, .github/workflows/database.yml]
+    paths: [supabase/**, app/src/admin/**, app/src/lib/catalogue.ts, app/scripts/**, app/package-lock.json, .github/workflows/database.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
         run: npx --yes "$SUPABASE_CLI" start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,storage-api,postgres-meta,supavisor > /dev/null
       - name: Permission tests
         run: npx --yes "$SUPABASE_CLI" test db
-      - name: Sign-in test in a browser
+      - name: Admin test in a browser
         run: |
           eval "$(npx --yes "$SUPABASE_CLI" status -o env 2> /dev/null | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY|DB_URL)=')"
           export E2E_EMAIL=owner@example.com E2E_PASSWORD="$(openssl rand -hex 12)"
@@ -35,7 +35,8 @@ jobs:
           cd app
           npm ci --silent
           npm install --silent --no-save playwright-core@1.60.0
-          NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY" npm run build > /dev/null
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY"
+          npm run build > /dev/null
           node scripts/admin-e2e.mjs
   apply:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

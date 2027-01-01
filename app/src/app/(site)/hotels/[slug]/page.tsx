@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DemoNotice } from '@/components/DemoNotice';
 import { Header } from '@/components/Header';
 import { HotelDetails } from '@/components/HotelDetails';
 import { publicHotel, publicHotels } from '@/lib/catalogue';
@@ -31,9 +30,7 @@ export default async function HotelPage({ params }: Props) {
     <>
       <Header />
       <main id="main" className="md:wrap">
-        <HotelDetails hotel={hotel}>
-          <div className="mt-8"><DemoNotice /></div>
-        </HotelDetails>
+        <HotelDetails hotel={hotel} />
       </main>
     </>
   );

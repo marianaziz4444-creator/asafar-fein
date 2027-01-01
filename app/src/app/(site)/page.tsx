@@ -1,9 +1,9 @@
 import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { DemoNotice } from '@/components/DemoNotice';
 import { Header } from '@/components/Header';
 import { HotelCard } from '@/components/HotelCard';
+import { HotelsPending } from '@/components/HotelsPending';
 import type { City } from '@/domain/hotel';
 import { publicHotels } from '@/lib/catalogue';
 import { CITY_NAMES } from '@/lib/text';
@@ -20,6 +20,7 @@ const CITIES: { city: City; image: string; areas: string }[] = [
 ];
 
 export default function HomePage() {
+  const hotels = publicHotels().slice(0, 4);
   return (
     <>
       <div className="relative h-[520px] overflow-hidden bg-ink md:h-[560px]">
@@ -98,10 +99,13 @@ export default function HomePage() {
 
         <section className="wrap mt-16" aria-labelledby="hotels">
           <h2 id="hotels" className="mb-5 text-2xl md:text-[28px]">فنادق راجعناها</h2>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {publicHotels().slice(0, 4).map((hotel) => <HotelCard key={hotel.slug} hotel={hotel} />)}
-          </div>
-          <div className="mt-8"><DemoNotice /></div>
+          {hotels.length === 0 ? (
+            <HotelsPending />
+          ) : (
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {hotels.map((hotel) => <HotelCard key={hotel.slug} hotel={hotel} />)}
+            </div>
+          )}
         </section>
       </main>
     </>

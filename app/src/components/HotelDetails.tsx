@@ -15,7 +15,7 @@ const MAIN_FACTS: { key: FactKey; Icon: typeof Waves }[] = [
 const OTHER_FACTS = FACT_KEYS.filter((key) => !MAIN_FACTS.some((main) => main.key === key));
 
 /** The body of a hotel page. The admin preview shows this same component. */
-export function HotelDetails({ hotel, children }: { hotel: Hotel; children?: React.ReactNode }) {
+export function HotelDetails({ hotel }: { hotel: Hotel }) {
   return (
     <>
       <PhotoPending className="h-75 pb-6 md:rounded-block md:pb-0" />
@@ -94,7 +94,6 @@ export function HotelDetails({ hotel, children }: { hotel: Hotel; children?: Rea
             )].map((text) => <li key={text}>{text}</li>)}
           </ul>
         </section>
-        {children}
       </div>
     </>
   );
