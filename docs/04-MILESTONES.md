@@ -50,7 +50,7 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
   - One run each, timed from the push. Suspended: gone everywhere after about 2 minutes (114 s), with old and new pages mixed between 89 and 114 s. Published: visible everywhere after 92 s.
   - Pages are sent with `max-age=0, must-revalidate`, so browsers check for a new version on each visit.
   - Netlify is not needed for now. The 10 ms limit on admin endpoints can only be tested when they exist, in M2.
-- [ ] Database export and restore test
+- [x] Database export and restore test: 30 demo records, an access rule and constraints were exported from Supabase (Postgres 17.12, London) and restored identically into a separate database. Run it again from GitHub Actions, "Backup test". Regular backups of real data, stored privately, are still to be built in M2; this repository is public, so they cannot be kept in it.
 - [ ] YouTube and Facebook click-to-load on a real phone
 
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
