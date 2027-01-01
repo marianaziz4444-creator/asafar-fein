@@ -1,0 +1,51 @@
+/** What we know about one fact. "unknown" must never be shown as "no". */
+export type FactState = 'yes' | 'no' | 'unknown' | 'unverified' | 'na';
+
+export type City = 'hurghada' | 'sharm';
+
+export type FactKey =
+  | 'beach'
+  | 'meals'
+  | 'aquaPark'
+  | 'kidsClub'
+  | 'kidsPool'
+  | 'familyRooms'
+  | 'wifi'
+  | 'heatedPool'
+  | 'airportTransfer'
+  | 'wheelchair';
+
+export interface Fact {
+  state: FactState;
+  /** Short value shown instead of the plain "yes", such as "All inclusive". */
+  detail?: string;
+  source?: string;
+  /** ISO date, YYYY-MM-DD. */
+  checkedOn?: string;
+}
+
+export interface Confirmation {
+  source: string;
+  /** ISO date, YYYY-MM-DD. */
+  on: string;
+}
+
+export interface Hotel {
+  slug: string;
+  name: string;
+  country: string;
+  city: City;
+  area: string;
+  address: string;
+  /** Star class exactly as the Ministry directory lists it. */
+  stars?: { count: 1 | 2 | 3 | 4 | 5; source: string };
+  summary: string;
+  officialUrl?: string;
+  verification: 'pending' | 'verified' | 'rejected';
+  publication: 'draft' | 'in_review' | 'published' | 'needs_update' | 'suspended' | 'archived';
+  /** Official directory match or licence (P-14, first half). */
+  officialRecord?: Confirmation;
+  /** Confirmation that the hotel operates now (P-14, second half). */
+  recentConfirmation?: Confirmation;
+  facts: Partial<Record<FactKey, Fact>>;
+}

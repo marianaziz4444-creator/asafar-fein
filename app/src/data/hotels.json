@@ -1,0 +1,238 @@
+[
+  {
+    "slug": "shams-demo",
+    "name": "منتجع شمس النموذج",
+    "country": "EG",
+    "city": "hurghada",
+    "area": "سهل حشيش",
+    "address": "عنوان نموذج",
+    "stars": {
+      "count": 5,
+      "source": "دليل الوزارة، يونيو 2022"
+    },
+    "summary": "مكان للعيلة على شط رملة. المطاعم والبيسين قريبين من بعض، فمش هتمشوا كتير مع الأولاد.",
+    "officialUrl": "https://example.com/",
+    "verification": "verified",
+    "publication": "published",
+    "officialRecord": {
+      "source": "مثال: دليل وزارة السياحة والآثار",
+      "on": "2026-12-12"
+    },
+    "recentConfirmation": {
+      "source": "مثال: رد من الفندق",
+      "on": "2026-12-10"
+    },
+    "facts": {
+      "beach": {
+        "state": "yes",
+        "detail": "رملة، وبتاع الفندق",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "meals": {
+        "state": "yes",
+        "detail": "All inclusive",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "aquaPark": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "kidsClub": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "kidsPool": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "familyRooms": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "wifi": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "heatedPool": {
+        "state": "unverified"
+      },
+      "airportTransfer": {
+        "state": "no",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "wheelchair": {
+        "state": "unknown"
+      }
+    }
+  },
+  {
+    "slug": "mawga-demo",
+    "name": "فندق موجة النموذج",
+    "country": "EG",
+    "city": "hurghada",
+    "area": "وسط الغردقة",
+    "address": "عنوان نموذج",
+    "stars": {
+      "count": 4,
+      "source": "دليل الوزارة، يونيو 2022"
+    },
+    "summary": "فندق مثال قريب من المطاعم والمحلات في وسط الغردقة.",
+    "officialUrl": "https://example.com/",
+    "verification": "verified",
+    "publication": "published",
+    "officialRecord": {
+      "source": "مثال: دليل وزارة السياحة والآثار",
+      "on": "2026-12-12"
+    },
+    "recentConfirmation": {
+      "source": "مثال: رد من الفندق",
+      "on": "2026-12-10"
+    },
+    "facts": {
+      "beach": {
+        "state": "yes",
+        "detail": "مشترك",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "meals": {
+        "state": "yes",
+        "detail": "Half board",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "aquaPark": {
+        "state": "no",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "kidsClub": {
+        "state": "unknown"
+      },
+      "wifi": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      }
+    }
+  },
+  {
+    "slug": "morgan-demo",
+    "name": "منتجع مرجان النموذج",
+    "country": "EG",
+    "city": "sharm",
+    "area": "نبق",
+    "address": "عنوان نموذج",
+    "stars": {
+      "count": 5,
+      "source": "دليل الوزارة، يونيو 2022"
+    },
+    "summary": "منتجع مثال للي بيحبوا الشعاب والـSnorkeling.",
+    "officialUrl": "https://example.com/",
+    "verification": "verified",
+    "publication": "published",
+    "officialRecord": {
+      "source": "مثال: دليل وزارة السياحة والآثار",
+      "on": "2026-12-12"
+    },
+    "recentConfirmation": {
+      "source": "مثال: رد من الفندق",
+      "on": "2026-12-10"
+    },
+    "facts": {
+      "beach": {
+        "state": "yes",
+        "detail": "فيه شعاب، هاتوا جزمة بحر",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "meals": {
+        "state": "yes",
+        "detail": "All inclusive",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "aquaPark": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "kidsClub": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      },
+      "heatedPool": {
+        "state": "unknown"
+      }
+    }
+  },
+  {
+    "slug": "suspended-demo",
+    "name": "فندق متوقف النموذج",
+    "country": "EG",
+    "city": "hurghada",
+    "area": "مكادي باي",
+    "address": "عنوان نموذج",
+    "stars": {
+      "count": 4,
+      "source": "دليل الوزارة، يونيو 2022"
+    },
+    "summary": "المفروض الفندق ده ما يظهرش في أي صفحة.",
+    "officialUrl": "https://example.com/",
+    "verification": "verified",
+    "publication": "suspended",
+    "officialRecord": {
+      "source": "مثال: دليل وزارة السياحة والآثار",
+      "on": "2026-12-12"
+    },
+    "recentConfirmation": {
+      "source": "مثال: رد من الفندق",
+      "on": "2026-12-10"
+    },
+    "facts": {
+      "beach": {
+        "state": "yes",
+        "source": "مثال: رد من الفندق",
+        "checkedOn": "2026-12-10"
+      }
+    }
+  },
+  {
+    "slug": "pending-demo",
+    "name": "فندق منتظر النموذج",
+    "country": "EG",
+    "city": "sharm",
+    "area": "خليج نعمة",
+    "address": "عنوان نموذج",
+    "stars": {
+      "count": 3,
+      "source": "دليل الوزارة، يونيو 2022"
+    },
+    "summary": "المفروض الفندق ده ما يظهرش في أي صفحة.",
+    "officialUrl": "https://example.com/",
+    "verification": "pending",
+    "publication": "published",
+    "officialRecord": {
+      "source": "مثال: دليل وزارة السياحة والآثار",
+      "on": "2026-12-12"
+    },
+    "recentConfirmation": {
+      "source": "مثال: رد من الفندق",
+      "on": "2026-12-10"
+    },
+    "facts": {
+      "beach": {
+        "state": "unknown"
+      }
+    }
+  }
+]

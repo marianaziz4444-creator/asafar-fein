@@ -1,0 +1,36 @@
+// Fails if anything about a hidden hotel, or a secret, reached the built site.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const root = process.argv[2] ?? 'out';
+const hotels = JSON.parse(readFileSync('src/data/hotels.json', 'utf8'));
+const files = readdirSync(root, { recursive: true })
+  .map((f) => join(root, f))
+  .filter((f) => statSync(f).isFile());
+const paths = files.map((f) => relative(root, f));
+const pages = files.filter((f) => /\.(html|txt|js|json|xml|css)$/.test(f)).map((f) => [f, readFileSync(f, 'utf8')]);
+const problems = [];
+
+const live = hotels.filter((h) => paths.includes(join('hotels', h.slug, 'index.html')));
+for (const hotel of hotels) {
+  if (hotel.publication === 'published' && hotel.verification === 'verified') continue;
+  if (live.includes(hotel)) problems.push(`${hotel.slug}: has a page`);
+  for (const [file, text] of pages) {
+    if (text.includes(hotel.slug) || text.includes(hotel.name)) problems.push(`${hotel.slug}: mentioned in ${file}`);
+  }
+}
+for (const [file, text] of pages) {
+  if (/sb_secret_|service_role|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) problems.push(`possible secret in ${file}`);
+}
+for (const [file, text] of pages.filter(([f]) => f.endsWith('.html'))) {
+  for (const [, href] of text.matchAll(/(?:href|src|srcSet)="(\/[^"#?]*)/g)) {
+    const target = href.endsWith('/') ? `${href}index.html` : href;
+    if (!paths.includes(target.slice(1))) problems.push(`broken link ${href} in ${file}`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}
+console.log(`OK: ${live.length} public hotels, ${hotels.length - live.length} hidden, ${pages.length} files checked.`);
