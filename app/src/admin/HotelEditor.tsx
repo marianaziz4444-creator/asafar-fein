@@ -122,7 +122,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
     setErrors(found);
     if (Object.keys(found).length > 0) {
       setMessage({ text: 'فيه حاجات محتاجة تتظبط قبل الحفظ.', bad: true });
-      requestAnimationFrame(() => document.querySelector<HTMLElement>('main [aria-invalid], main fieldset:has([role=alert]) input')?.focus());
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('main [aria-invalid], main fieldset[id^=fact-]:has([role=alert]) input')?.focus());
       return;
     }
     setBusy(true);
