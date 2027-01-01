@@ -1,0 +1,87 @@
+# Development milestones
+
+## 1. Planning basis
+
+The PRD's 12 weeks assumed a small team. This plan is for one person, full PRD scope and no content, so **12 weeks should not be treated as a commitment**. Weekly hours are not yet known (Q-01), so this plan gives order and exit criteria, not dates.
+
+Two tracks run side by side:
+- **Build:** AI tools do most of the writing; your time goes to decisions, review and testing on real phones.
+- **Content:** verifying and writing 20 hotels. Much of this needs a person, and it is the likeliest thing to decide the launch date.
+
+### Forecasting content
+
+Time the first three hotels fully, then calculate: `20 × hours per hotel ÷ weekly content hours`.
+
+Illustration only, assuming half of your weekly hours go to content:
+
+| Your hours per week | If a hotel takes 3 h | If a hotel takes 6 h |
+|---|---|---|
+| 10 | 12 weeks | 24 weeks |
+| 20 | 6 weeks | 12 weeks |
+| 40 | 3 weeks | 6 weeks |
+
+Waiting for hotels or the Ministry to reply is extra.
+
+## 2. Milestones
+
+Size is relative build effort: S, M or L. Each milestone ends with a review before the next begins.
+
+| Milestone | Size | Build | Content | Done when |
+|---|---|---|---|---|
+| **M0 Feasibility** | M | API register; free-tier terms; backup approach | Check the Ministry directory; list about 30 candidates; verify 3 hotels end to end; 5–8 user interviews; start legal advice | The 3 hotels pass every rule; time per hotel is known; API register supports P-01 and P-02, and the owner signs off the data strategy |
+| **M1 Foundation** | M | Hosting spikes; wireframes; design tokens; project setup, checks and deployment | Ask shortlisted hotels for photos and corrections | A test page publishes and suspends correctly on a free host; wireframes approved |
+| **M2 Admin and trust** | L | Data structure; admin sign-in and roles; hotels, facilities, sources, photos; checklist; audit log | Enter the 3 verified hotels | A hotel goes from draft to published to suspended, with full history; permission tests pass |
+| **M3 Public catalogue** | L | Home, destinations, listing, hotel pages, verification page | 8 hotels verified | Arabic pages work on real phones, with and without photos; unverified hotels never appear |
+| **M4 Decision tools** | M | Search, filters, sorting, comparison, favourites | 12 hotels verified | Main journey passes end to end; unknown is never shown as "no" |
+| **M5 Video, links, SEO** | M | Video library by link; official links; analytics; metadata; report form (off until approved) | 16 hotels; first owned videos; legal pages drafted | Players load on click; failures degrade cleanly; events recorded |
+| **M6 Activities** | M | Activity records, distance, hotel linking, hotel-page section | Verify a first set of activities in each city | No activity outside the rules can appear |
+| **M7 Video file upload** | M | Upload flow behind a provider adapter, tested with a stand-in, switched off | – | The switch cannot be turned on without a provider, limits and approved cost |
+| **M8 Beta and launch** | M | Security, accessibility and speed fixes; restore test; runbook and rollback | 20 hotels; freshness recheck; 5–10 beta users | Launch gates below pass |
+
+### M1 progress (1 January 2027)
+
+- [x] Design approved (P-16, P-17); tokens and first shared components built
+- [x] Project set up in `app/`, with types, lint, unit tests and a scan of the built site
+- [x] Publishing rules (P-14) in one place, covered by tests
+- [x] Home, hotel list and hotel pages with invented demo hotels
+- [x] Publish and suspend tested locally: a suspended hotel leaves every built file; a full build takes about 10 seconds
+- [x] Code on GitHub: marianaziz4444-creator/asafar-fein (public)
+- [ ] Publish and suspend tested on Cloudflare, with the time measured (Netlify if it fails)
+- [ ] Database export and restore test
+- [ ] YouTube and Facebook click-to-load on a real phone
+
+The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
+
+M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
+
+## 3. Launch gates
+
+- [ ] 20 hotels published, 10 in each city, all with evidence that meets P-14
+- [ ] All P0 requirements pass; no open critical defects
+- [ ] No photo or video without recorded rights
+- [ ] Unverified and suspended records absent from pages, lists, sitemap and endpoints
+- [ ] Backup exported off-platform and restored successfully
+- [ ] Free-tier terms, commercial use and pausing risk accepted in writing by the owner
+- [ ] Data protection advice received and acted on; legal pages reviewed
+- [ ] Domain paid and controlled by the owner
+- [ ] Rollback rehearsed
+- [ ] Owner sign-off
+
+## 4. Main risks
+
+| Risk | Likelihood | Response |
+|---|---|---|
+| The Ministry directory is outdated (June 2022) | Certain | Ask the Ministry to confirm the full list in one letter; otherwise get confirmation or licences from hotels |
+| Content takes longer than code | High | Start in M0; measure three hotels; ask for photos early |
+| One person becomes the bottleneck | High | One milestone at a time; no new scope before launch |
+| Zero budget meets production needs | High | Static pages, own backups, quota alerts. Supabase Pro, at $25 a month, is the likely first upgrade |
+| A mostly text-only launch feels weak | Medium | Design the text-only card first; film or obtain photos for featured hotels |
+| Data protection duties are missed | Medium | Collect almost nothing; get legal advice before launch |
+| No income at launch | Certain | Accepted in D-04. Affiliate applications may need a live site, a legal entity or traffic |
+
+## 5. What to do next
+
+1. ~~Check the Ministry directory.~~ Done: see m0/3.
+2. Edit the 30 draft candidates in m0/3, then send the Ministry letter in m0/4.
+3. Take one hotel through the full publishing checklist on paper, and time it.
+4. Answer Q-01 to Q-04 in DECISIONS.md.

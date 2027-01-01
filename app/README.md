@@ -1,6 +1,6 @@
 # أسافر فين؟ (app)
 
-Arabic-first hotel discovery site for Hurghada and Sharm El Sheikh.
+Arabic-first hotel discovery site for Hurghada and Sharm El Sheikh. Product, design and decisions are in [`../docs`](../docs/README.md).
 
 ## Commands
 
