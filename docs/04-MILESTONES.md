@@ -60,8 +60,10 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 - [x] Part 1 built: hotel tables, roles, evidence and publishing rules, change log, two-step sign-in, a read-only hotel list. Tested against a real Supabase on GitHub.
 - [x] Part 1 switched on: migrations applied, sign-up closed, visitors refused on the real database, and the owner signed in
 - [x] Part 2 built: add and edit a hotel with its facts and sources; checklist; verification; preview. Six facts were added (pool, snorkeling, diving, gym, spa, parking) so that eight sourced facts are reachable
-- [ ] Part 2 switched on: second migration applied; first hotel entered by the owner
-- [ ] Part 3: send for review, publish and suspend from the admin, with the site rebuilt from the database; history of changes
+- [x] Part 2 switched on: second migration applied
+- [ ] First hotel entered by the owner
+- [x] Part 3 built: send for review, publish, suspend and archive from the admin; the site is built from the database; history of changes. The example hotels are gone from the public site
+- [ ] Part 3 switched on: third migration applied; Cloudflare deploy hook added in the admin; one publish and one suspend timed on the live site
 - [ ] Part 4: photos; regular private backups
 - [ ] The 3 verified hotels entered
 

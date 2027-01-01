@@ -60,6 +60,8 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-01 | The admin pages talk to Supabase directly. Permissions and publishing rules live in the database, not in separate server endpoints | One place to enforce and test the rules, no secret key on the website, and no dependence on Cloudflare's 10 ms limit. Refines 03-ARCHITECTURE.md | M2 |
 | T-02 | An editor can change drafts only. Anything published, verified or suspended is changed by the owner | Otherwise an editor could change a public page without review | M2 |
 | T-03 | Hotels are archived, never deleted | Keeps the history complete | M2 |
+| T-04 | The database starts a new site build after any change to a published hotel, and once a day. The secret Cloudflare link is kept in the database, out of reach of the website and the repository | Publishing and suspending need no second step, and a hotel whose confirmation passes 12 months disappears by itself. About 45 of the 3,000 free build minutes a month go to the daily build | M2 |
+| T-05 | If the database cannot be reached, the build stops and the last good version stays online. Until then a suspended hotel may still show; the admin says so | A failed read must never publish an empty site | M2 |
 
 ## 3. Open questions
 

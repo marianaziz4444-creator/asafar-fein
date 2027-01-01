@@ -98,6 +98,8 @@ try {
   await answer('Snorkeling', 'لسه بنتأكد');
   await page.getByRole('button', { name: 'احفظ' }).click();
   await page.getByText('اكتب المصدر والتاريخ، أو اختار "لسه بنتأكد".').first().waitFor();
+  // The page moves to the first mistake; typing before that would land in the wrong place.
+  await page.waitForFunction(() => document.activeElement?.closest('fieldset[id^=fact-]'));
   await fill('مصدر واحد لكذا معلومة', 'مثال: رد من الفندق');
   await fill('تاريخ المصدر ده', today);
   await page.getByRole('button', { name: /حطه في المعلومات/ }).click();
