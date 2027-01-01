@@ -60,6 +60,62 @@ try {
   await page.reload();
   await title('الفنادق');
 
+  // Add a hotel: refused when incomplete, saved as a draft, then completed.
+  const answer = (fact, state) => page.getByRole('group', { name: fact, exact: true }).getByText(state, { exact: true }).click();
+  const fill = (label, value) => page.getByLabel(label, { exact: true }).fill(value);
+  const save = async () => {
+    await page.getByRole('button', { name: 'احفظ' }).click();
+    await page.getByText('اتحفظ.').waitFor();
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  await page.getByRole('link', { name: 'ضيف فندق' }).click();
+  await title('فندق جديد');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await page.getByText('اكتب اسم الفندق.').waitFor();
+  await fill('الاسم بالعربي', 'فندق النموذج');
+  await fill('أسماء تانية، كل اسم في سطر', 'Demo Hotel');
+  if ((await page.getByLabel('عنوان الصفحة في اللينك').inputValue()) !== 'demo-hotel') throw new Error('No page address was suggested.');
+  await page.getByLabel('المدينة', { exact: true }).selectOption('sharm');
+  await save();
+  await title('فندق النموذج');
+  await page.getByText('محتاج 8 معلومات على الأقل ليها مصدر وتاريخ.').waitFor();
+
+  await fill('المنطقة', 'نبق');
+  await fill('العنوان', 'عنوان نموذج');
+  await fill('مكانه على الخريطة', '27.99, 34.43');
+  await fill('وصف الفندق', 'وصف تجريبي طويل كفاية عشان يعدي شرط الأربعين حرف.');
+  await page.getByLabel('جه منين؟').selectOption('directory');
+  await fill('المصدر بالتفصيل', 'مثال: دليل الوزارة');
+  await fill('راجعته يوم', today);
+  await page.getByLabel('اتأكدنا إزاي؟').selectOption('hotel_letter');
+  await fill('تاريخ التأكيد', today);
+  await fill('التفاصيل', 'مثال: رد من الفندق');
+  for (const fact of ['الشط', 'الأكل', 'Aqua park', 'Kids club', 'Wi-Fi', 'جيم', 'Spa']) await answer(fact, 'فيه');
+  await answer('Diving', 'مفيش');
+  await answer('Snorkeling', 'لسه بنتأكد');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await page.getByText('اكتب المصدر والتاريخ، أو اختار "لسه بنتأكد".').first().waitFor();
+  await fill('مصدر واحد لكذا معلومة', 'مثال: رد من الفندق');
+  await fill('تاريخ المصدر ده', today);
+  await page.getByRole('button', { name: /حطه في المعلومات/ }).click();
+  await save();
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/editor.png`, fullPage: true });
+  await page.getByLabel(/قارنت الاسم والمكان/).check();
+  await page.getByRole('button', { name: 'أكّد الفندق' }).click();
+  await page.getByText('مسودة، اتأكدنا منه').waitFor();
+  const missing = await page.getByLabel('ناقص', { exact: true }).count();
+  if (missing) throw new Error(`${missing} requirements are still missing.`);
+
+  await page.getByRole('button', { name: 'شوفه قبل ما ينزل' }).click();
+  await page.getByText('فيه إيه في الفندق؟').waitFor();
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/preview.png`, fullPage: true });
+  await page.reload();
+  await page.getByLabel('المنطقة').waitFor();
+  if ((await page.getByLabel('المنطقة').inputValue()) !== 'نبق') throw new Error('The saved hotel did not come back.');
+  await page.getByRole('link', { name: 'كل الفنادق' }).click();
+  await title('الفنادق');
+  await page.getByRole('link', { name: 'فندق النموذج' }).waitFor();
+
   await page.getByRole('button', { name: 'خروج' }).click();
   await title('تسجيل الدخول');
   await signIn(password);
@@ -68,7 +124,7 @@ try {
   await page.waitForTimeout(30000 - (Date.now() % 30000) + 500);
   await enter(totp(secret));
   await title('الفنادق');
-  console.log('OK: two-step sign-in works from start to finish.');
+  console.log('OK: two-step sign-in and adding a hotel work from start to finish.');
 } finally {
   await browser.close();
   server.close();

@@ -23,6 +23,12 @@ export const FACT_LABELS: Record<FactKey, string> = {
   heatedPool: 'Heated pool',
   airportTransfer: 'Airport transfer',
   wheelchair: 'مجهّز للكراسي المتحركة',
+  pool: 'بيسين',
+  snorkeling: 'Snorkeling',
+  diving: 'Diving',
+  gym: 'جيم',
+  spa: 'Spa',
+  parking: 'مكان للعربيات',
 };
 
 export const STATE_LABELS: Record<FactState, string> = {

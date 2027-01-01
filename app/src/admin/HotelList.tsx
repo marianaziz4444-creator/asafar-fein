@@ -1,9 +1,12 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { button } from '@/components/button';
 import type { Hotel } from '@/domain/hotel';
 import { CITY_NAMES } from '@/lib/text';
 import { supabase } from './client';
+import { PUBLICATION, VERIFICATION } from './labels';
 import { explain } from './session';
 
 interface Row extends Pick<Hotel, 'city' | 'area' | 'name' | 'verification' | 'publication'> {
@@ -11,20 +14,6 @@ interface Row extends Pick<Hotel, 'city' | 'area' | 'name' | 'verification' | 'p
 }
 
 const TARGET_PER_CITY = 10;
-
-const PUBLICATION: Record<Hotel['publication'], string> = {
-  draft: 'مسودة',
-  in_review: 'مستني مراجعة',
-  published: 'منشور',
-  needs_update: 'محتاج تحديث',
-  suspended: 'موقوف',
-  archived: 'في الأرشيف',
-};
-const VERIFICATION: Record<Hotel['verification'], string> = {
-  pending: 'لسه ما اتأكدناش منه',
-  verified: 'اتأكدنا منه',
-  rejected: 'مرفوض',
-};
 
 export function HotelList() {
   const [rows, setRows] = useState<Row[]>();
@@ -51,7 +40,13 @@ export function HotelList() {
 
   return (
     <>
-      <h1 className="text-3xl">الفنادق</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl">الفنادق</h1>
+        <a href="#/new" className={button.primary}>
+          <Plus aria-hidden size={20} />
+          ضيف فندق
+        </a>
+      </div>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         {(['hurghada', 'sharm'] as const).map((city) => (
           <div key={city} className="rounded-card bg-white p-5">
@@ -69,7 +64,7 @@ export function HotelList() {
           {rows.map((hotel) => (
             <li key={hotel.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">
               <span>
-                <strong className="font-semibold">{hotel.name}</strong>
+                <a href={`#/hotel/${hotel.id}`} className="inline-flex min-h-11 items-center font-semibold underline">{hotel.name}</a>
                 <span className="block text-[15px] text-muted">
                   {[hotel.area, CITY_NAMES[hotel.city]].filter(Boolean).join('، ')}
                 </span>

@@ -3,17 +3,13 @@ export type FactState = 'yes' | 'no' | 'unknown' | 'unverified' | 'na';
 
 export type City = 'hurghada' | 'sharm';
 
-export type FactKey =
-  | 'beach'
-  | 'meals'
-  | 'aquaPark'
-  | 'kidsClub'
-  | 'kidsPool'
-  | 'familyRooms'
-  | 'wifi'
-  | 'heatedPool'
-  | 'airportTransfer'
-  | 'wheelchair';
+/** Keep in step with fact_types in supabase/migrations; a test compares them. */
+export const FACT_KEYS = [
+  'beach', 'meals', 'aquaPark', 'kidsClub', 'kidsPool', 'familyRooms', 'wifi', 'heatedPool',
+  'airportTransfer', 'wheelchair', 'pool', 'snorkeling', 'diving', 'gym', 'spa', 'parking',
+] as const;
+
+export type FactKey = (typeof FACT_KEYS)[number];
 
 export interface Fact {
   state: FactState;

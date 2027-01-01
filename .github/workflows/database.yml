@@ -36,7 +36,12 @@ jobs:
           npm ci --silent
           npm install --silent --no-save playwright-core@1.60.0
           NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY" npm run build > /dev/null
-          node scripts/admin-e2e.mjs
+          E2E_SHOTS="$RUNNER_TEMP" node scripts/admin-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admin-screens
+          path: ${{ runner.temp }}/*.png
+          retention-days: 3
   apply:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: test

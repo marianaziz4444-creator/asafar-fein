@@ -4,8 +4,8 @@ import { LogOut } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { button } from '@/components/button';
+import { AdminPages } from './AdminPages';
 import { supabase } from './client';
-import { HotelList } from './HotelList';
 import { currentStep, explain, type Step } from './session';
 import { SignIn } from './SignIn';
 
@@ -69,7 +69,7 @@ export function AdminApp() {
           <SignIn key={view.name} step={view} onDone={refresh} />
         )}
         {view.name === 'not-admin' && <p role="alert">الحساب ده مالوش صلاحية على اللوحة.</p>}
-        {view.name === 'in' && <HotelList />}
+        {view.name === 'in' && <AdminPages role={view.role} />}
       </main>
     </div>
   );
