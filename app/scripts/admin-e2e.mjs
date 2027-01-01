@@ -139,7 +139,7 @@ try {
   await page.getByText('بيتشال من الموقع.').waitFor();
   await run('npm run build');
   if (published() !== '') throw new Error('The suspended hotel is still in the build.');
-  if ((await visitor.goto('http://localhost:4300/hotels/demo-hotel/')).status() !== 404) throw new Error('The suspended hotel still has a page.');
+  if ((await fetch('http://localhost:4300/hotels/demo-hotel/')).status !== 404) throw new Error('The suspended hotel still has a page.');
   await page.reload();
   await page.getByText('مش ظاهر على الموقع.').waitFor();
   await page.getByText('سجل التغييرات').click();
