@@ -51,7 +51,9 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
   - Pages are sent with `max-age=0, must-revalidate`, so browsers check for a new version on each visit.
   - Netlify is not needed for now. The 10 ms limit on admin endpoints can only be tested when they exist, in M2.
 - [x] Database export and restore test: 30 demo records, an access rule and constraints were exported from Supabase (Postgres 17.12, London) and restored identically into a separate database. Run it again from GitHub Actions, "Backup test". Regular backups of real data, stored privately, are still to be built in M2; this repository is public, so they cannot be kept in it.
-- [ ] YouTube and Facebook click-to-load on a real phone
+- [x] YouTube and Facebook click-to-load on a real phone: the owner confirmed both play. Before the press, no request goes to either site. The temporary page `/video-test/` goes away in M5.
+
+**The M1 build is complete.** Still open from its content track, for the owner: contacting shortlisted hotels for photos and corrections.
 
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
 
