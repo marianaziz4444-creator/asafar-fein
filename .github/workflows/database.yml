@@ -1,0 +1,57 @@
+name: Database
+# "test" runs a throwaway Supabase on GitHub's machine. "apply" updates the real
+# database; it runs only when started by hand from main, after the tests pass.
+on:
+  push:
+    paths: [supabase/**, app/src/admin/**, app/scripts/admin-e2e.mjs, app/package-lock.json, .github/workflows/database.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SUPABASE_CLI: supabase@3.8.0
+  DO_NOT_TRACK: 1
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Start Supabase and apply the migrations
+        run: npx --yes "$SUPABASE_CLI" start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,storage-api,postgres-meta,supavisor > /dev/null
+      - name: Permission tests
+        run: npx --yes "$SUPABASE_CLI" test db
+      - name: Sign-in test in a browser
+        run: |
+          eval "$(npx --yes "$SUPABASE_CLI" status -o env 2> /dev/null | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY|DB_URL)=')"
+          export E2E_EMAIL=owner@example.com E2E_PASSWORD="$(openssl rand -hex 12)"
+          curl -fsS "$API_URL/auth/v1/admin/users" -H "apikey: $SECRET_KEY" -H 'content-type: application/json' \
+            -d "{\"email\":\"$E2E_EMAIL\",\"password\":\"$E2E_PASSWORD\",\"email_confirm\":true}" > /dev/null
+          psql "$DB_URL" -Atc 'select private.make_first_owner()'
+          cd app
+          npm ci --silent
+          npm install --silent --no-save playwright@1.60.0
+          npx playwright install --with-deps --only-shell chromium > /dev/null
+          NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY" npm run build > /dev/null
+          node scripts/admin-e2e.mjs
+  apply:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: database-apply
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply new migrations to the real database
+        env:
+          DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          [ -n "$DB_PASSWORD" ] || { echo "::error::The SUPABASE_DB_PASSWORD secret is missing."; exit 1; }
+          encoded=$(jq -rn 'env.DB_PASSWORD | @uri')
+          echo "::add-mask::$encoded"
+          npx --yes "$SUPABASE_CLI" db push --yes --db-url \
+            "postgresql://postgres.opzlaetwdjvpnxhcafwl:$encoded@aws-0-eu-west-2.pooler.supabase.com:5432/postgres?sslmode=require"

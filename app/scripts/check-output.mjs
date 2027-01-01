@@ -11,6 +11,14 @@ const paths = files.map((f) => relative(root, f));
 const pages = files.filter((f) => /\.(html|txt|js|json|xml|css)$/.test(f)).map((f) => [f, readFileSync(f, 'utf8')]);
 const problems = [];
 
+// Looks for real keys, not for the words: the Supabase library itself mentions "sb_secret_".
+function hasSecret(text) {
+  if (/sb_secret_[\w-]{8,}|sbp_[0-9a-f]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) return true;
+  return [...text.matchAll(/eyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g)].some(([, body]) =>
+    /"role"\s*:\s*"service_role"/.test(Buffer.from(body, 'base64url').toString()),
+  );
+}
+
 const live = hotels.filter((h) => paths.includes(join('hotels', h.slug, 'index.html')));
 for (const hotel of hotels) {
   if (hotel.publication === 'published' && hotel.verification === 'verified') continue;
@@ -20,7 +28,7 @@ for (const hotel of hotels) {
   }
 }
 for (const [file, text] of pages) {
-  if (/sb_secret_|service_role|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) problems.push(`possible secret in ${file}`);
+  if (hasSecret(text)) problems.push(`possible secret in ${file}`);
 }
 for (const [file, text] of pages.filter(([f]) => f.endsWith('.html'))) {
   for (const [, href] of text.matchAll(/(?:href|src|srcSet)="(\/[^"#?]*)/g)) {

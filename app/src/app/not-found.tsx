@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { button } from '@/components/button';
+import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 
 export default function NotFound() {
@@ -11,6 +12,7 @@ export default function NotFound() {
         <p>ممكن اللينك يكون غلط، أو الفندق مش معروض دلوقتي.</p>
         <Link href="/hotels/" className={button.primary}>شوفوا الفنادق</Link>
       </main>
+      <Footer />
     </>
   );
 }
