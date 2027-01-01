@@ -19,7 +19,7 @@ Carried over from the PRD: Egypt only, Arabic-first RTL, no bookings or payments
 
 ## 2. Approved recommendations (P-01 to P-13, approved 1 January 2027)
 
-P-04 approves the test order, not a host. If neither host passes, the decision returns to the product owner.
+P-04 approves the test order, not a host. If neither host passes, the decision returns to the product owner. Result on 1 January 2027: Cloudflare passed the public-site test, so the test site runs there. The admin part is tested in M2.
 
 | ID | Decision | Why | Applies from |
 |---|---|---|---|

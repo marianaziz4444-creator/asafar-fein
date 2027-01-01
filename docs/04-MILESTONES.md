@@ -46,7 +46,10 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 - [x] Home, hotel list and hotel pages with invented demo hotels
 - [x] Publish and suspend tested locally: a suspended hotel leaves every built file; a full build takes about 10 seconds
 - [x] Code on GitHub: marianaziz4444-creator/asafar-fein (public)
-- [ ] Publish and suspend tested on Cloudflare, with the time measured (Netlify if it fails)
+- [x] Publish and suspend tested on Cloudflare: https://asafar-fein.marianaziz4444.workers.dev
+  - One run each, timed from the push. Suspended: gone everywhere after about 2 minutes (114 s), with old and new pages mixed between 89 and 114 s. Published: visible everywhere after 92 s.
+  - Pages are sent with `max-age=0, must-revalidate`, so browsers check for a new version on each visit.
+  - Netlify is not needed for now. The 10 ms limit on admin endpoints can only be tested when they exist, in M2.
 - [ ] Database export and restore test
 - [ ] YouTube and Facebook click-to-load on a real phone
 
