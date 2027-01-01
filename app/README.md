@@ -18,6 +18,10 @@ Arabic-first hotel discovery site for Hurghada and Sharm El Sheikh. Product, des
 - `src/data/hotels.json` holds invented demo hotels until the database arrives in M2.
 - `scripts/check-output.mjs` fails if a hidden hotel, a broken link or a secret reaches `out/`.
 
+## Hosting
+
+Cloudflare Workers serves `out/` as static files (`wrangler.jsonc`). Each push to `main` builds and deploys. Dashboard settings: root directory `app`, build command `npm run check`, deploy command `npx wrangler deploy`. A failed check stops the deploy and leaves the last good version online.
+
 ## Publish and suspend
 
 Set `publication` in the record, then rebuild. Suspended hotels disappear from every page and file. The 12-month confirmation rule is checked at build time, so the live site must also be rebuilt on a schedule.
