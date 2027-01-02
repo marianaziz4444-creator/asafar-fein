@@ -63,14 +63,39 @@ async function savePhotos(photos) {
   return saved;
 }
 
+/**
+ * The picture YouTube shows before a video plays, kept on our side so that visitors see it
+ * without calling YouTube. Shorts have a tall one. Facebook does not give its pictures out.
+ * A video without a picture still works.
+ */
+async function savePoster(address) {
+  const id = /^https:\/\/www\.youtube\.com\/(?:shorts\/|watch\?v=)([\w-]{11})$/.exec(address)?.[1];
+  if (!id) return undefined;
+  const names = [...(address.includes('/shorts/') ? ['oardefault'] : []), 'maxresdefault', 'hqdefault'];
+  for (const name of names) {
+    try {
+      const response = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`, { signal: AbortSignal.timeout(15000) });
+      if (!response.ok) continue;
+      const picture = sharp(Buffer.from(await response.arrayBuffer()));
+      await picture.resize({ width: 720, withoutEnlargement: true }).webp({ quality: 76 }).toFile(`public/posters/${id}.webp`);
+      return `/posters/${id}.webp`;
+    } catch (error) {
+      console.warn(`Video picture ${id}/${name}: ${error.message}`);
+    }
+  }
+  console.warn(`Video ${id} has no picture.`);
+  return undefined;
+}
+
 const file = process.env.HOTELS_FILE;
 const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatiently('public_hotels');
 if (!Array.isArray(hotels)) throw new Error('The database did not answer with a list.');
 const destinations = file ? JSON.parse(readFileSync('tests/demo-destinations.json', 'utf8')) : await askPatiently('public_destinations');
 const videos = file ? JSON.parse(readFileSync('tests/demo-videos.json', 'utf8')) : await askPatiently('public_videos');
-rmSync('public/photos', { recursive: true, force: true });
+for (const folder of ['public/photos', 'public/posters']) rmSync(folder, { recursive: true, force: true });
 if (!file) {
-  mkdirSync('public/photos', { recursive: true });
+  for (const folder of ['public/photos', 'public/posters']) mkdirSync(folder, { recursive: true });
+  for (const video of videos) video.poster = await savePoster(video.url);
   for (const hotel of hotels) if (hotel.photos) hotel.photos = await savePhotos(hotel.photos);
 }
 mkdirSync('src/data', { recursive: true });

@@ -8,9 +8,9 @@ import { VideoPlayer } from './VideoPlayer';
 export function VideoGrid({ videos, place = true }: { videos: PublicVideo[]; place?: boolean }) {
   return (
     <ul className="grid items-start gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {videos.map(({ link, title, summary, city, hotel, credit, filmedOn }) => (
+      {videos.map(({ link, title, summary, city, hotel, credit, filmedOn, poster }) => (
         <li key={link.url}>
-          <VideoPlayer video={link} title={title} photo={hotel?.photo} />
+          <VideoPlayer video={link} title={title} poster={poster} photo={hotel?.photo} />
           <h3 className="text-lg">{title}</h3>
           {summary && <p>{summary}</p>}
           <p className="text-[15px] text-muted">

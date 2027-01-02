@@ -17,6 +17,8 @@ export interface PublicVideo {
   city: City;
   /** Set when it shows one hotel, and only if that hotel is public. */
   hotel?: { slug: string; name: string; photo?: string };
+  /** The video's own picture, kept on our side. */
+  poster?: string;
   /** The maker's name when the video is not ours. */
   credit?: string;
   /** ISO date, YYYY-MM-DD. */

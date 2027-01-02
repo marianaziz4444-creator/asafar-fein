@@ -6,22 +6,26 @@ import { playerUrl, type VideoLink } from '@/domain/video';
 
 const NAMES = { youtube: 'يوتيوب', facebook: 'فيسبوك' };
 
-/**
- * "photo" is an approved photo of the hotel, shown until the video starts. A tall video
- * takes its full height only then, so a list of them stays short.
- * Nothing is requested from YouTube or Facebook until the visitor presses play (P-13).
- */
-export function VideoPlayer({ video, title, photo }: { video: VideoLink; title: string; photo?: string }) {
+interface Props {
+  video: VideoLink;
+  title: string;
+  /** The video's own picture. With it, the box has the video's shape from the start. */
+  poster?: string;
+  /** Shown instead when there is no poster: an approved photo of the hotel. */
+  photo?: string;
+}
+
+/** Nothing is requested from YouTube or Facebook until the visitor presses play (P-13). */
+export function VideoPlayer({ video, title, poster, photo }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [src, setSrc] = useState<string>();
   const name = NAMES[video.provider];
+  const picture = poster ?? photo;
+  const shape = !src && !poster ? 'aspect-[4/3]' : video.vertical ? 'aspect-[9/16]' : 'aspect-video';
 
   return (
-    <div className={src && video.vertical ? 'max-w-90' : ''}>
-      <div
-        ref={box}
-        className={`relative overflow-hidden rounded-card ${src ? 'bg-ink' : 'bg-sky-sheet'} ${!src ? 'aspect-[4/3]' : video.vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
-      >
+    <div className={shape === 'aspect-[9/16]' ? 'max-w-90' : ''}>
+      <div ref={box} className={`relative overflow-hidden rounded-card ${src ? 'bg-ink' : 'bg-sky-sheet'} ${shape}`}>
         {src ? (
           <iframe
             src={src}
@@ -37,19 +41,19 @@ export function VideoPlayer({ video, title, photo }: { video: VideoLink; title: 
           <button
             type="button"
             onClick={() => setSrc(playerUrl(video, Math.min(box.current?.clientWidth ?? 328, video.vertical ? 360 : Infinity)))}
-            className={`${photo ? 'on-photo text-white' : ''} absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 p-4 text-center outline-offset-[-6px]`}
+            className={`${picture ? 'on-photo text-white' : ''} absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 p-4 text-center outline-offset-[-6px]`}
           >
-            {photo && (
+            {picture && (
               <>
-                <img src={photo} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-                <span className="absolute inset-0 bg-ink/50" />
+                <img src={picture} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                <span className="absolute inset-0 bg-linear-to-t from-ink/85 to-ink/0 to-45%" />
               </>
             )}
             <span className="relative grid size-16 place-items-center rounded-full bg-action text-white">
               <Play aria-hidden size={28} className="ms-1 fill-white" />
             </span>
             <span className="sr-only">شغّلوا الفيديو: {title}.</span>
-            <span className="relative text-[15px]">لما تشغّلوه، {name} هيعرف إنكم فتحتوا الفيديو.</span>
+            <span className={picture ? 'absolute inset-x-4 bottom-3 text-sm' : 'text-[15px]'}>لما تشغّلوه، {name} هيعرف إنكم فتحتوا الفيديو.</span>
           </button>
         )}
       </div>

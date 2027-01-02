@@ -31,7 +31,7 @@ export function publicHotel(slug: string): Hotel | undefined {
   return publicHotels().find((h) => h.slug === slug);
 }
 
-interface Clip extends Pick<PublicVideo, 'title' | 'summary' | 'city' | 'credit' | 'filmedOn'> {
+interface Clip extends Pick<PublicVideo, 'title' | 'summary' | 'city' | 'credit' | 'filmedOn' | 'poster'> {
   url: string;
   hotel?: string;
 }
