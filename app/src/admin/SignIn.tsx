@@ -52,7 +52,6 @@ export function SignIn({ step, onDone }: { step: SignInStep; onDone: () => Promi
             افتح تطبيق زي <bdi lang="en">Google Authenticator</bdi> على موبايلك، واختار إضافة حساب، وصوّر المربع ده.
             هتعمل الخطوة دي مرة واحدة بس.
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element -- arrives as inline data */}
           <img src={step.qr} alt="كود الإضافة لتطبيق التحقق" width={200} height={200} className="mx-auto size-50" />
           <details>
             <summary className="min-h-11 cursor-pointer content-center underline">مش عارف تصوّره؟ اكتب الكود بإيدك</summary>

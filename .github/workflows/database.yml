@@ -49,7 +49,10 @@ jobs:
               psql "$DB_URL" -X -Atc "select '$table ' || count(*) || ' ' || coalesce(md5(string_agg(t::text, '|' order by t::text)), '') from public.$table t"
             done
           }
+          # The admin test ends with the hotel suspended; photos are copied only for public ones.
+          psql "$DB_URL" -X -q -c "update public.hotels set publication = 'published' where slug = 'demo-hotel'"
           bash scripts/backup.sh /tmp/copy
+          file /tmp/copy/photos/*/* | grep -q 'Web/P image'
           fingerprint > /tmp/before
           npx --yes "$SUPABASE_CLI" db reset > /dev/null
           bash scripts/restore.sh /tmp/copy

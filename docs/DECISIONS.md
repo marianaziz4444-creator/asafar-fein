@@ -62,6 +62,9 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-03 | Hotels are archived, never deleted | Keeps the history complete | M2 |
 | T-04 | The database starts a new site build after any change to a published hotel, and once a day. The secret Cloudflare link is kept in the database, out of reach of the website and the repository | Publishing and suspending need no second step, and a hotel whose confirmation passes 12 months disappears by itself. About 45 of the 3,000 free build minutes a month go to the daily build | M2 |
 | T-05 | If the database cannot be reached, the build stops and the last good version stays online. Until then a suspended hotel may still show; the admin says so | A failed read must never publish an empty site | M2 |
+| T-06 | Photos are stored privately. The build copies approved photos of public hotels into the site in two sizes. A photo that cannot be read is left out instead of stopping the build | Suspending a hotel removes its photos too, and a missing photo must never keep a suspended hotel online | M2 |
+| T-07 | Every photo records who gave permission, where it is and when. The owner approves each one as showing this exact hotel. The browser shrinks photos and removes hidden details, such as location, before upload | P-10 and the PRD rule on exact-property photos | M2 |
+| T-08 | A weekly copy holds hotels, facts, photo records, history and public photos. Accounts and the secret site link are left out and set up again after a restore. Withdrawn photos are removed from the latest copy, but stay in the private repository's history until it is cleaned | Keeps passwords and two-step secrets out of backups | M2 |
 
 ## 3. Open questions
 

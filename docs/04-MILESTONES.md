@@ -50,7 +50,7 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
   - One run each, timed from the push. Suspended: gone everywhere after about 2 minutes (114 s), with old and new pages mixed between 89 and 114 s. Published: visible everywhere after 92 s.
   - Pages are sent with `max-age=0, must-revalidate`, so browsers check for a new version on each visit.
   - Netlify is not needed for now. The 10 ms limit on admin endpoints can only be tested when they exist, in M2.
-- [x] Database export and restore test: 30 demo records, an access rule and constraints were exported from Supabase (Postgres 17.12, London) and restored identically into a separate database. Run it again from GitHub Actions, "Backup test". Regular backups of real data, stored privately, are still to be built in M2; this repository is public, so they cannot be kept in it.
+- [x] Database export and restore test: 30 demo records, an access rule and constraints were exported from Supabase (Postgres 17.12, London) and restored identically into a separate database. Replaced in M2 by `scripts/backup.sh` and `scripts/restore.sh`.
 - [x] YouTube and Facebook click-to-load on a real phone: the owner confirmed both play. Before the press, no request goes to either site. The temporary page `/video-test/` goes away in M5.
 
 **The M1 build is complete.** Still open from its content track, for the owner: contacting shortlisted hotels for photos and corrections.
@@ -63,8 +63,9 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 - [x] Part 2 switched on: second migration applied
 - [ ] First hotel entered by the owner
 - [x] Part 3 built: send for review, publish, suspend and archive from the admin; the site is built from the database; history of changes. The example hotels are gone from the public site
-- [ ] Part 3 switched on: third migration applied (done); fourth migration applied, which fixes saving the Cloudflare link; Cloudflare deploy hook added in the admin; one publish and one suspend timed on the live site
-- [ ] Part 4: photos; regular private backups
+- [ ] Part 3 switched on: migrations applied and Cloudflare deploy hook added (done); one publish and one suspend timed on the live site
+- [x] Part 4 built: photos with recorded permission and owner approval; backup and restore scripts, proven on every change by emptying a throwaway database and restoring it
+- [ ] Part 4 switched on: fifth migration applied; weekly backup running from a private repository; first real copy checked
 - [ ] The 3 verified hotels entered
 
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
