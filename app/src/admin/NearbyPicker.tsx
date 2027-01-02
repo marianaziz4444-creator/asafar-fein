@@ -71,9 +71,14 @@ export function NearbyPicker({ side, id, city, latitude, longitude, disabled }: 
     setError('');
     const table = supabase()!.from('hotel_activities');
     const link = { [mine]: id, [other]: option.id };
+    const show = (on: boolean) => setOptions((old) => old?.map((one) => (one.id === option.id ? { ...one, on } : one)));
+    // The tick answers at once, and goes back if saving fails.
+    show(!option.on);
     const { error: problem } = option.on ? await table.delete().match(link) : await table.insert(link);
-    if (problem) setError(explain(problem));
-    else setOptions((old) => old?.map((one) => (one.id === option.id ? { ...one, on: !one.on } : one)));
+    if (problem) {
+      show(option.on);
+      setError(explain(problem));
+    }
     setBusy('');
   }
 
