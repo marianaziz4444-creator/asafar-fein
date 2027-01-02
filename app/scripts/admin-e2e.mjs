@@ -213,11 +213,12 @@ try {
 
   // The visits above were counted, and the admin shows them by name.
   await visitor.waitForLoadState('networkidle');
-  const numbers = await page.context().newPage();
-  await numbers.goto('http://localhost:4300/admin/#/numbers');
-  await numbers.locator('section').filter({ hasText: 'أكتر فنادق اتفتحت' }).getByText('فندق النموذج').waitFor();
-  await numbers.locator('section').filter({ hasText: 'جم منين؟' }).getByText('كتبوا اللينك أو فتحوه من برنامج').waitFor();
-  await numbers.close();
+  const editor = page.url();
+  await page.goto('http://localhost:4300/admin/#/numbers');
+  await page.locator('section').filter({ hasText: 'أكتر فنادق اتفتحت' }).getByText('فندق النموذج').waitFor();
+  await page.locator('section').filter({ hasText: 'جم منين؟' }).getByText('كتبوا اللينك أو فتحوه من برنامج').waitFor();
+  await page.goto(editor);
+  await page.getByText('ظاهر على الموقع دلوقتي.').waitFor();
 
   await fill('وصف الفندق', 'قصير');
   await page.getByRole('button', { name: 'احفظ' }).click();
