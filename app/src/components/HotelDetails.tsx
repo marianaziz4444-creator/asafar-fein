@@ -19,7 +19,7 @@ const MAIN_FACTS: { key: FactKey; Icon: typeof Waves }[] = [
 const OTHER_FACTS = FACT_KEYS.filter((key) => !MAIN_FACTS.some((main) => main.key === key));
 
 /** The body of a hotel page. The admin preview shows this same component. */
-export function HotelDetails({ hotel }: { hotel: Hotel }) {
+export function HotelDetails({ hotel, actions }: { hotel: Hotel; actions?: React.ReactNode }) {
   const [cover, ...more] = hotel.photos ?? [];
   const credits = [...new Set(hotel.photos?.map((photo) => photo.credit).filter(Boolean))];
   const map = hotel.latitude != null && hotel.longitude != null
@@ -49,6 +49,7 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
             </span>
           </div>
           <p className="mt-3 max-w-[62ch] text-[17px]">{hotel.summary}</p>
+          {actions && <div className="mt-4 flex flex-wrap gap-3">{actions}</div>}
         </div>
         <div className="flex flex-col gap-4 rounded-card bg-white p-5 text-center">
           <dl className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 lg:grid-cols-2">

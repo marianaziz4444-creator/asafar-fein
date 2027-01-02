@@ -241,7 +241,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
                   </p>
                 )}
               </div>
-              <Field label="أسماء تانية، كل اسم في سطر" value={form.otherNames} onChange={set('otherNames')} rows={2} hint="اكتب الاسم بالإنجليزي هنا، والأسماء القديمة." />
+              <Field label="أسماء تانية، كل اسم في سطر" value={form.otherNames} onChange={set('otherNames')} rows={2} hint="اكتب الاسم بالإنجليزي هنا، والأسماء القديمة. الزوار بيلاقوا الفندق بيها في البحث." />
               <Field label="عنوان الصفحة في اللينك" value={form.slug} onChange={set('slug')} error={errors.slug} ltr maxLength={80} hint="بيتكتب لوحده من الاسم الإنجليزي. بلاش تغيّره بعد النشر." />
               <Field label="المدينة" value={form.city} onChange={(v) => set('city')(v as HotelForm['city'])} error={errors.city} options={Object.entries(CITY_NAMES).map(([value, label]) => ({ value, label }))} />
               <Field label="المنطقة" value={form.area} onChange={set('area')} maxLength={80} suggestions={form.city ? AREAS[form.city] : undefined} />

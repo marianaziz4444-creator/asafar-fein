@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CityIntro } from '@/components/CityIntro';
 import { CityTile } from '@/components/CityTile';
@@ -57,7 +58,10 @@ export default async function CityPage({ params }: Props) {
             <div className="mt-4"><HotelsPending /></div>
           ) : (
             <>
-              <p className="mb-5 text-muted">{countHotels(hotels.length)}</p>
+              <p className="mb-5 flex flex-wrap items-center gap-x-4 text-muted">
+                {countHotels(hotels.length)}
+                <Link href={`/hotels/?city=${city.city}`} className="inline-flex min-h-11 items-center font-medium text-action underline">اختاروا باللي يهمكم</Link>
+              </p>
               <HotelGrid hotels={hotels} />
             </>
           )}

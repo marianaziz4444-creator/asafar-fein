@@ -80,6 +80,17 @@ The home search bar arrives with filters in M4. Until then the home page offers 
 - [ ] Checked on real phones, with and without photos
 - [ ] 8 hotels verified (content)
 
+### M4 progress
+
+- [x] Search in Arabic and English that forgives common spellings; filters for city, stars, meals and facilities; choices kept in the address
+- [x] Only confirmed answers match a filter. Hotels whose answer is not known are listed apart, never counted as "no"
+- [x] Comparison of up to 3 hotels with a link to share; favourites kept in the browser only
+- [x] A browser test walks the whole visitor journey on every change to `main` (`app/scripts/visitor-e2e.mjs`)
+- [ ] Seventh migration applied, so search also finds other Arabic and English names
+- [ ] 12 hotels verified (content)
+
+Sorting is by closeness to the search, or by name. There is no sorting by rating or price, because neither is recorded.
+
 M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
 
 ## 3. Launch gates

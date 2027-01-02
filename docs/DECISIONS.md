@@ -67,6 +67,8 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-08 | A weekly copy holds hotels, facts, photo records, history and public photos. Accounts and the secret site link are left out and set up again after a restore. Withdrawn photos are removed from the latest copy, but stay in the private repository's history until it is cleaned | Keeps passwords and two-step secrets out of backups | M2 |
 | T-09 | Each pro or con points to one recorded "yes" or "no" fact, or to a dated visit by the team. The database refuses anything else, and hides a point whose fact loses its answer | Enforces P-12 | M3 |
 | T-10 | Only the owner edits a city introduction, and it needs a source and date to be published | It is public at once, as in T-02 | M3 |
+| T-11 | Search, filters and comparison run in the browser on the list already in the page, with no search service | Free, fast for tens of hotels, and never shows a hidden hotel. Revisit above a few hundred hotels | M4 |
+| T-12 | Favourites and comparison choices stay in the visitor's browser and are never sent | No accounts, no personal data | M4 |
 
 ## 3. Open questions
 

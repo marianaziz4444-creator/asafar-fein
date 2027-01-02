@@ -1,3 +1,4 @@
+import { Heart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { City } from '@/domain/hotel';
@@ -11,7 +12,7 @@ const LINKS = [
   { href: '/how-we-verify/', label: 'بنتأكد إزاي؟', key: 'verify', wide: false },
 ];
 
-export function Header({ current, onPhoto = false }: { current?: 'home' | 'hotels' | 'verify' | City; onPhoto?: boolean }) {
+export function Header({ current, onPhoto = false }: { current?: 'home' | 'hotels' | 'verify' | 'favourites' | City; onPhoto?: boolean }) {
   return (
     <header className={onPhoto ? 'on-photo text-white' : ''}>
       <div className="wrap flex items-center justify-between gap-4 py-2.5">
@@ -22,7 +23,7 @@ export function Header({ current, onPhoto = false }: { current?: 'home' | 'hotel
             width={1236}
             height={1126}
             priority
-            className={onPhoto ? 'h-[120px] w-auto md:h-[140px]' : 'h-24 w-auto'}
+            className={onPhoto ? 'h-[100px] w-auto md:h-[140px]' : 'h-24 w-auto'}
           />
         </Link>
         <nav aria-label="القائمة الرئيسية" className="flex gap-1">
@@ -31,11 +32,19 @@ export function Header({ current, onPhoto = false }: { current?: 'home' | 'hotel
               key={link.key}
               href={link.href}
               aria-current={current === link.key ? 'page' : undefined}
-              className={`${link.wide ? 'hidden lg:flex' : 'flex'} min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap aria-[current=page]:bg-ink aria-[current=page]:text-white md:px-5`}
+              className={`${link.wide ? 'hidden lg:flex' : 'flex'} min-h-11 items-center rounded-full px-2.5 font-medium whitespace-nowrap aria-[current=page]:bg-ink aria-[current=page]:text-white md:px-5`}
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/favourites/"
+            aria-label="المفضلة"
+            aria-current={current === 'favourites' ? 'page' : undefined}
+            className="grid size-11 shrink-0 place-items-center rounded-full aria-[current=page]:bg-ink aria-[current=page]:text-white"
+          >
+            <Heart aria-hidden size={22} />
+          </Link>
         </nav>
       </div>
     </header>

@@ -47,6 +47,8 @@ export interface Photo {
 export interface Hotel {
   slug: string;
   name: string;
+  /** Other spellings and old names, used by search only. */
+  otherNames?: string[];
   country: string;
   city: City;
   area: string;

@@ -17,6 +17,14 @@ export function publicHotels(city?: City): Hotel[] {
   return (records as unknown as Hotel[]).filter((h) => isPublic(h, date) && (!city || h.city === city));
 }
 
+/** Only what search, comparison and cards need, because this part is sent to the browser. */
+export function listedHotels() {
+  return publicHotels().map(({ slug, name, otherNames, city, area, stars, facts, photos }) => ({
+    slug, name, otherNames, city, area, stars, photos: photos?.slice(0, 1),
+    facts: Object.fromEntries(Object.entries(facts).map(([key, { state, detail }]) => [key, { state, detail }])) as Hotel['facts'],
+  }));
+}
+
 export function publicHotel(slug: string): Hotel | undefined {
   return publicHotels().find((h) => h.slug === slug);
 }

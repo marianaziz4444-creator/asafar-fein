@@ -24,3 +24,7 @@ jobs:
       - run: npm run check
         env:
           HOTELS_FILE: tests/demo-hotels.json
+      - name: Walk through the site as a visitor
+        run: |
+          npm install --silent --no-save playwright-core@1.60.0
+          node scripts/visitor-e2e.mjs

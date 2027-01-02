@@ -97,6 +97,7 @@ select lives_ok($$ select set_hotel_publication((select id from hotels), 'publis
 -- Visitor.
 select act.visitor();
 select is(public_hotels() -> 0 ->> 'slug', 'demo', 'a visitor sees the published hotel');
+select is(jsonb_typeof(public_hotels() -> 0 -> 'otherNames'), 'array', 'with its other names, for search');
 select is(public_hotels() -> 0 -> 'facts' -> 'heatedPool' ->> 'state', 'no', 'with its facts');
 select ok(not (public_hotels() -> 0 ?| array['id', 'notes', 'updated_at']), 'and no internal fields');
 select throws_ok($$ select * from hotels $$, '42501', null, 'but cannot read the table');

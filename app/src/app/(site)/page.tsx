@@ -1,11 +1,13 @@
+import { Search } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { button } from '@/components/button';
 import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
 import { publicHotels } from '@/lib/catalogue';
-import { CITIES, cityPath } from '@/lib/cities';
+import { CITIES } from '@/lib/cities';
 
 const TILES = [
   { image: 'tile-licensed', title: 'فنادق مترخّصة', text: 'بنراجع الترخيص قبل ما ننزّل أي فندق.' },
@@ -34,21 +36,27 @@ export default function HomePage() {
 
       <main id="main">
         <div className="wrap">
-          <nav
-            aria-label="اختاروا المدينة"
-            className="relative mx-auto -mt-12 flex max-w-2xl flex-col gap-2 rounded-block bg-white p-3.5 shadow-search md:flex-row md:items-center md:rounded-full md:ps-7"
+          <form
+            action="/hotels/"
+            role="search"
+            className="relative mx-auto -mt-12 flex max-w-3xl flex-col gap-3 rounded-block bg-white p-4 shadow-search md:flex-row md:items-end md:px-6"
           >
-            <p className="px-2 font-semibold md:flex-1">اختاروا المدينة:</p>
-            {CITIES.map(({ city, name }) => (
-              <Link
-                key={city}
-                href={cityPath(city)}
-                className="flex min-h-14 items-center justify-center rounded-full bg-action px-8 font-semibold text-white hover:bg-action-hover"
-              >
-                {name}
-              </Link>
-            ))}
-          </nav>
+            <label className="flex-1 text-[15px] font-semibold">
+              اسم الفندق أو المكان
+              <input name="q" type="search" maxLength={80} className="mt-1 block min-h-12 w-full rounded-field border border-edge px-4 text-base font-normal" />
+            </label>
+            <label className="text-[15px] font-semibold md:w-44">
+              المدينة
+              <select name="city" className="mt-1 block min-h-12 w-full rounded-field border border-edge bg-white px-4 text-base font-normal">
+                <option value="">الاتنين</option>
+                {CITIES.map(({ city, name }) => <option key={city} value={city}>{name}</option>)}
+              </select>
+            </label>
+            <button type="submit" className={`${button.primary} cursor-pointer`}>
+              <Search aria-hidden size={20} />
+              دوّروا
+            </button>
+          </form>
         </div>
 
         <ul className="wrap mt-10 grid gap-4 md:grid-cols-3">
