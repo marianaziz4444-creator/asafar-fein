@@ -35,6 +35,11 @@ function describe({ table_name, action, before, after }: LogRow): string[] {
     const fact = after as unknown as FactRow;
     return [`${FACT_LABELS[fact.key]}: ${[STATE_LABELS[fact.state], fact.detail].filter(Boolean).join('، ')}`];
   }
+  if (table_name === 'hotel_photos') {
+    if (action === 'insert') return ['صورة اترفعت'];
+    if (before?.status !== after.status) return [after.status === 'approved' ? 'صورة اتعتمدت' : 'صورة اتشالت'];
+    return ['بيانات صورة اتعدّلت'];
+  }
   if (action === 'insert') return ['الفندق اتضاف'];
   const lines: string[] = [];
   const changed = (key: string) => JSON.stringify(before?.[key]) !== JSON.stringify(after[key]);

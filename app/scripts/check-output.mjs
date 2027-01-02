@@ -31,7 +31,9 @@ for (const [file, text] of pages) {
   if (hasSecret(text)) problems.push(`possible secret in ${file}`);
 }
 for (const [file, text] of pages.filter(([f]) => f.endsWith('.html'))) {
-  for (const [, href] of text.matchAll(/(?:href|src|srcSet)="(\/[^"#?]*)/g)) {
+  const single = [...text.matchAll(/(?:href|src)="(\/[^"#?]*)/g)].map(([, address]) => address);
+  const sets = [...text.matchAll(/srcSet="([^"]*)"/gi)].flatMap(([, set]) => set.split(',').map((one) => one.trim().split(' ')[0]));
+  for (const href of [...single, ...sets]) {
     const target = href.endsWith('/') ? `${href}index.html` : href;
     if (!paths.includes(target.slice(1))) problems.push(`broken link ${href} in ${file}`);
   }

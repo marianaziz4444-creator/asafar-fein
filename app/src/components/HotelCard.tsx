@@ -2,6 +2,7 @@ import { MapPin, Star, Utensils, Waves } from 'lucide-react';
 import Link from 'next/link';
 import type { Hotel } from '@/domain/hotel';
 import { Term } from '@/lib/text';
+import { HotelPhoto } from './HotelPhoto';
 import { PhotoPending } from './PhotoPending';
 
 function line(hotel: Hotel, key: 'beach' | 'meals', question: string): string {
@@ -14,7 +15,11 @@ function line(hotel: Hotel, key: 'beach' | 'meals', question: string): string {
 export function HotelCard({ hotel }: { hotel: Hotel }) {
   return (
     <article className="relative flex flex-col gap-1">
-      <PhotoPending className="mb-2 aspect-[4/3] rounded-card" />
+      {hotel.photos?.[0] ? (
+        <HotelPhoto photo={hotel.photos[0]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="mb-2 aspect-[4/3] rounded-card" />
+      ) : (
+        <PhotoPending className="mb-2 aspect-[4/3] rounded-card" />
+      )}
       <div className="flex items-center justify-between gap-3 text-[15px]">
         <span className="flex items-center gap-1 text-muted">
           <MapPin aria-hidden size={17} className="text-action" />

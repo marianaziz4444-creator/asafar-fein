@@ -3,9 +3,10 @@
 import { exec } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 
 const run = promisify(exec);
@@ -126,6 +127,25 @@ try {
   await page.getByLabel('المنطقة').waitFor();
   if ((await page.getByLabel('المنطقة').inputValue()) !== 'نبق') throw new Error('The saved hotel did not come back.');
 
+  // A phone photo with its location inside, which must not reach the store or the site.
+  const original = await sharp({ create: { width: 2400, height: 1500, channels: 3, background: '#3a9bd0' } })
+    .withExif({ IFD0: { Copyright: 'hidden-detail' } }).jpeg().toBuffer();
+  const photoStore = (path) => fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/authenticated/hotel-photos/${path}`, {
+    headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_KEY },
+  });
+  await page.getByLabel('مين ادّى الإذن؟').selectOption('hotel_permission');
+  await fill('اسم صاحب الصور', 'إدارة فندق النموذج');
+  await fill('الإذن موجود فين؟', 'مثال: إيميل من الفندق');
+  await fill('تاريخ الإذن', today);
+  const uploaded = page.waitForResponse((r) => r.url().includes('/storage/v1/object/hotel-photos/') && r.request().method() === 'POST');
+  await page.getByLabel('اختار الصور').setInputFiles([{ name: 'photo.jpg', mimeType: 'image/jpeg', buffer: original }]);
+  const photoPath = (await uploaded).url().split('/hotel-photos/')[1];
+  await page.getByText('مستنية اعتماد').waitFor();
+  await page.getByLabel('الصورة دي فيها إيه؟').fill('بيسين فندق النموذج');
+  await page.getByRole('button', { name: /اعتمدها/ }).click();
+  await page.getByText('معتمدة').waitFor();
+  if ((await photoStore(photoPath)).ok) throw new Error('A visitor can read the photo of a hidden hotel.');
+
   // Publish it, build the site from the database, then take it down again.
   const published = () => JSON.parse(readFileSync('src/data/hotels.json', 'utf8')).map((h) => h.slug).join();
   await page.getByLabel(/قريت الوصف/).check();
@@ -136,9 +156,14 @@ try {
   if (published() !== 'demo-hotel') throw new Error('The published hotel did not reach the build.');
   await page.reload();
   await page.getByText('ظاهر على الموقع دلوقتي.').waitFor();
+  const stored = await photoStore(photoPath);
+  if (!stored.ok) throw new Error(`The site build cannot read an approved photo: ${stored.status}`);
+  const details = await sharp(Buffer.from(await stored.arrayBuffer())).metadata();
+  if (details.exif || details.width !== 2000) throw new Error('The photo was not cleaned and resized before upload.');
   const visitor = await browser.newPage();
   await visitor.goto('http://localhost:4300/hotels/demo-hotel/');
   await visitor.getByRole('heading', { name: 'فندق النموذج' }).waitFor();
+  if (!(await visitor.getByAltText('بيسين فندق النموذج').first().evaluate((img) => img.decode().then(() => img.naturalWidth > 0)))) throw new Error('The photo is not on the page.');
 
   await fill('وصف الفندق', 'قصير');
   await page.getByRole('button', { name: 'احفظ' }).click();
@@ -150,6 +175,7 @@ try {
   await run('npm run build');
   if (published() !== '') throw new Error('The suspended hotel is still in the build.');
   if ((await fetch('http://localhost:4300/hotels/demo-hotel/')).status !== 404) throw new Error('The suspended hotel still has a page.');
+  if (readdirSync('out/photos').length > 0 || (await photoStore(photoPath)).ok) throw new Error('The suspended hotel still shows its photo.');
   await page.reload();
   await page.getByText('مش ظاهر على الموقع.').waitFor();
   await page.getByText('سجل التغييرات').click();

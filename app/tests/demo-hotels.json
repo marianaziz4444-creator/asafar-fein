@@ -71,7 +71,20 @@
       "wheelchair": {
         "state": "unknown"
       }
-    }
+    },
+    "photos": [
+      {
+        "src": "/images/city-hurghada.webp",
+        "small": "/images/city-hurghada.webp",
+        "alt": "مثال: بحر",
+        "credit": "مثال"
+      },
+      {
+        "src": "/images/city-sharm.webp",
+        "small": "/images/city-sharm.webp",
+        "alt": "مثال: شعب مرجانية"
+      }
+    ]
   },
   {
     "slug": "mawga-demo",

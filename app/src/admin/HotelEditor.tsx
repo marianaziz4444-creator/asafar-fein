@@ -13,7 +13,9 @@ import { FactFields } from './FactFields';
 import { Field, Section } from './fields';
 import { suggestSlug, toFactRows, toForm, toHotel, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow } from './form';
 import { History } from './History';
+import { Photos } from './Photos';
 import { explain, notReady, type Role } from './session';
+import { usePhotos } from './use-photos';
 
 const AREAS: Record<City, string[]> = {
   hurghada: ['سهل حشيش', 'مكادي باي', 'وسط الغردقة', 'الممشى السياحي', 'الدهار', 'السقالة', 'الأحياء'],
@@ -70,6 +72,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
+  const photos = usePhotos(id);
   const dirty = JSON.stringify(form) !== saved;
 
   function show({ facts, ...rest }: Loaded & { facts: FactRow[] }) {
@@ -207,7 +210,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
             window.open(link.href, '_blank', 'noopener');
           }}
         >
-          <HotelDetails hotel={toHotel(form)} />
+          <HotelDetails hotel={{ ...toHotel(form), photos: photos.approved }} />
         </div>
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
@@ -256,10 +259,16 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
               <FactFields facts={form.facts} errors={errors} today={today} onChange={set('facts')} />
             </Section>
 
+            {id ? (
+              <Photos hotel={id} role={role} today={today} photos={photos} />
+            ) : (
+              <Section title="الصور"><p className="md:col-span-2">احفظ الفندق الأول، وبعدها تقدر ترفع صوره.</p></Section>
+            )}
+
             <Section title="ملاحظات ليك" intro="ما بتظهرش للزوار.">
               <div className="md:col-span-2"><Field label="الملاحظات" value={form.notes} onChange={set('notes')} rows={3} maxLength={3000} /></div>
             </Section>
-            {loaded.row && <History key={loaded.row.updated_at} hotel={loaded.row.id} />}
+            {loaded.row && <History key={`${loaded.row.updated_at}-${photos.version}`} hotel={loaded.row.id} />}
           </fieldset>
           <Checklist hotel={loaded.row} problems={loaded.problems} dirty={dirty} role={role} onChanged={async () => show(await load(id))} />
         </div>

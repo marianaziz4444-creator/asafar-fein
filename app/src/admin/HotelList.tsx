@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { button } from '@/components/button';
 import type { Hotel } from '@/domain/hotel';
 import { CITY_NAMES } from '@/lib/text';
+import { BackupStatus } from './BackupStatus';
 import { supabase } from './client';
 import { PUBLICATION, VERIFICATION } from './labels';
 import { RebuildCard } from './RebuildCard';
@@ -61,6 +62,7 @@ export function HotelList({ role }: { role: Role }) {
         ))}
       </dl>
       {role === 'owner' && <RebuildCard />}
+      {role === 'owner' && <BackupStatus />}
       {current.length === 0 ? (
         <p className="mt-6 rounded-card bg-white p-5">مفيش فنادق لسه.</p>
       ) : (

@@ -26,6 +26,15 @@ export interface Confirmation {
   on: string;
 }
 
+export interface Photo {
+  /** Up to 1600 pixels wide. */
+  src: string;
+  /** Up to 800 pixels wide. */
+  small: string;
+  alt: string;
+  credit?: string;
+}
+
 export interface Hotel {
   slug: string;
   name: string;
@@ -44,4 +53,6 @@ export interface Hotel {
   /** Confirmation that the hotel operates now (P-14, second half). */
   recentConfirmation?: Confirmation;
   facts: Partial<Record<FactKey, Fact>>;
+  /** Approved photos of this exact hotel, cover first. */
+  photos?: Photo[];
 }

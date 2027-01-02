@@ -1,8 +1,11 @@
 // Writes src/data/hotels.json, which the pages are built from. It normally asks the
 // database, which answers only with hotels visitors may see. If that fails the build
 // stops and the last good version stays online.
-// HOTELS_FILE uses a local file instead; GitHub checks use tests/demo-hotels.json.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Approved photos are copied into public/photos in two sizes, without hidden details such
+// as where they were taken. HOTELS_FILE uses a local file instead; GitHub checks use tests/demo-hotels.json.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import sharp from 'sharp';
 
 const config = JSON.parse(readFileSync('src/supabase.json', 'utf8'));
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? config.url;
@@ -33,8 +36,40 @@ async function askPatiently() {
   return ask();
 }
 
+async function savePhoto({ path, alt, credit }) {
+  const response = await fetch(`${url}/storage/v1/object/authenticated/hotel-photos/${path}`, {
+    headers: { apikey: key },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`The photo store answered ${response.status}.`);
+  const original = sharp(Buffer.from(await response.arrayBuffer())).rotate();
+  const name = basename(path).replace(/\.\w+$/, '');
+  const [src, small] = [`/photos/${name}.webp`, `/photos/${name}-800.webp`];
+  await original.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`public${src}`);
+  await original.clone().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 74 }).toFile(`public${small}`);
+  return { src, small, alt, credit };
+}
+
+/** A missing photo must not stop a build, because that build may be taking a hotel down. */
+async function savePhotos(photos) {
+  const saved = [];
+  for (const photo of photos) {
+    try {
+      saved.push(await savePhoto(photo).catch(() => savePhoto(photo)));
+    } catch (error) {
+      console.warn(`Photo ${photo.path} was left out: ${error.message}`);
+    }
+  }
+  return saved;
+}
+
 const file = process.env.HOTELS_FILE;
 const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatiently();
+rmSync('public/photos', { recursive: true, force: true });
+if (!file) {
+  mkdirSync('public/photos', { recursive: true });
+  for (const hotel of hotels) if (hotel.photos) hotel.photos = await savePhotos(hotel.photos);
+}
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/hotels.json', JSON.stringify(hotels, null, 2));
 console.log(`${hotels.length} hotels from ${file ?? 'the database'}.`);
