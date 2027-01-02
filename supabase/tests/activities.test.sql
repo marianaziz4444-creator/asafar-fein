@@ -91,6 +91,8 @@ set local role anon;
 select is((select count(*) from storage.objects where bucket_id = 'activity-photos'), 1::bigint, 'the build can read its file');
 set local role authenticated;
 select act.as_user(1);
+-- The store refuses direct deletes before our own rule is asked; this lets the test reach that rule.
+set local storage.allow_delete_query = 'true';
 delete from storage.objects where bucket_id = 'activity-photos';
 select is((select count(*) from storage.objects where bucket_id = 'activity-photos'), 1::bigint, 'a picture in use cannot be deleted');
 select is(act.calls(), 7::bigint, 'every change to what is shown starts a build');

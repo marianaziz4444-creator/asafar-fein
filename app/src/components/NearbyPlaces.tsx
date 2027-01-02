@@ -1,4 +1,4 @@
-import { Bus, Camera, ExternalLink, FerrisWheel, Landmark, MapPin, Mountain, Sailboat, TreePalm, Umbrella, WavesLadder, type LucideIcon } from 'lucide-react';
+import { Camera, ExternalLink, FerrisWheel, Landmark, MapPin, Mountain, Route, Sailboat, TreePalm, Umbrella, WavesLadder, type LucideIcon } from 'lucide-react';
 import { CATEGORIES, formatDistance, type Activity, type Category } from '@/domain/places';
 import { formatDate } from '@/lib/text';
 import { HotelPhoto } from './HotelPhoto';
@@ -28,7 +28,7 @@ export function PlaceCard({ place, km }: { place: Activity; km?: number }) {
         <p>{place.description}</p>
         {place.route && (
           <p className="flex gap-2">
-            <Bus aria-hidden size={20} className="mt-1 shrink-0" />
+            <Route aria-hidden size={20} className="mt-1 shrink-0" />
             <span>الرحلة بتكمّل بعيد عن الفندق: {place.route}</span>
           </p>
         )}
