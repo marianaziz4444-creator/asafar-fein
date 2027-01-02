@@ -75,7 +75,8 @@ The home search bar arrives with filters in M4. Until then the home page offers 
 
 - [x] Part 1 built: a page for each city, "how we check", about, links in the header and footer. Hotel page completed: address and map link, which source covers which fact, other hotels in the same city, and a note when there is no official link
 - [x] Part 2 built: city introductions with sources, and pros and cons (P-12), both edited in the admin (two new tables)
-- [ ] Part 2 switched on: sixth migration applied; both introductions written by the owner
+- [x] Part 2 switched on: sixth migration applied on 2 January 2027
+- [ ] Both city introductions written by the owner
 - [ ] Checked on real phones, with and without photos
 - [ ] 8 hotels verified (content)
 
