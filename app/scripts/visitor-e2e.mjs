@@ -70,6 +70,7 @@ try {
   await page.goto(`${SITE}/hotels/morgan-demo/`);
   await button('قارنوه منتجع مرجان النموذج').click();
   await narrow('A hotel');
+  expect((await page.getByText('بلّغونا').count()) === 0, 'The report form is open before the advice in Q-04.');
   await page.goto(`${SITE}/hotels/`);
   await button('قارنوه منتجع شمس النموذج').click();
   await page.getByRole('link', { name: 'قارنوا دلوقتي' }).click();

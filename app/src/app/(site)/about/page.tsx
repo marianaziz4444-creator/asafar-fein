@@ -2,7 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { button } from '@/components/button';
 import { Header } from '@/components/Header';
+import { ReportForm } from '@/features/ReportForm';
 import { pageMetadata } from '@/lib/seo';
+import { REPORTS_OPEN } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'عن الموقع',
@@ -42,6 +44,7 @@ export default function AboutPage() {
           <Link href="/hotels/" className={button.primary}>شوفوا الفنادق</Link>
           <Link href="/how-we-verify/" className={button.outline}>بنتأكد إزاي؟</Link>
         </div>
+        {REPORTS_OPEN && <div className="mt-10"><ReportForm /></div>}
       </main>
     </>
   );

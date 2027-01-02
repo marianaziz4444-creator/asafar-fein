@@ -97,7 +97,8 @@ Sorting is by closeness to the search, or by name. There is no sorting by rating
 - [x] Part 1 switched on: eighth migration applied and first video published by the owner on 2 January 2027. It was on the live site about two minutes after the press
 - [x] Part 2 built: titles, descriptions, canonical links, sharing pictures, sitemap, structured data and a tab icon; the build fails if a page misses one. Daily counters and a numbers screen in the admin (one new table)
 - [x] Part 2 switched on: ninth migration applied on 2 January 2027; a visit to the live site was accepted by the counter, and visitors cannot read the totals. Search engines stay out until `LAUNCHED` in `app/src/lib/site.ts` is turned on at launch
-- [ ] Part 3: report form, switched off until Q-04 is answered; drafts of the legal pages
+- [x] Part 3 built: report form, closed in the site and in the database; the owner's reports screen; drafts of the privacy and terms pages with questions for the adviser in [legal/DRAFTS_AR.md](legal/DRAFTS_AR.md)
+- [ ] Part 3 switched on: tenth migration applied, which leaves the form closed. Opening it needs the adviser's answer, a contact e-mail, the reviewed privacy page on the site, `REPORTS_OPEN` in `app/src/lib/site.ts`, and a migration that makes `private.reports_open()` return true
 - [ ] 16 hotels verified (content)
 
 There is no page for each video: every video plays in the library and on the page of the hotel or city it shows.

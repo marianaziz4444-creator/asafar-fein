@@ -19,6 +19,7 @@ const TARGET_PER_CITY = 10;
 
 export function HotelList({ role }: { role: Role }) {
   const [rows, setRows] = useState<Row[]>();
+  const [openReports, setOpenReports] = useState(0);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -37,6 +38,17 @@ export function HotelList({ role }: { role: Role }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (role !== 'owner') return;
+    let live = true;
+    void supabase()?.from('reports').select('id', { count: 'exact', head: true }).eq('status', 'open').then(({ count }) => {
+      if (live) setOpenReports(count ?? 0);
+    });
+    return () => {
+      live = false;
+    };
+  }, [role]);
+
   if (error) return <p role="alert">{error}</p>;
   if (!rows) return <p role="status">ثواني، بنجيب الفنادق…</p>;
 
@@ -47,6 +59,7 @@ export function HotelList({ role }: { role: Role }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl">الفنادق</h1>
         <div className="flex flex-wrap gap-3">
+          {role === 'owner' && <a href="#/reports" className={button.outline}>البلاغات{openReports > 0 && ` (${openReports})`}</a>}
           <a href="#/numbers" className={button.outline}>الأرقام</a>
           <a href="#/videos" className={button.outline}>الفيديوهات</a>
           <a href="#/new" className={button.primary}>

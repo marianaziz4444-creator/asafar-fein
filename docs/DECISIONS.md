@@ -71,6 +71,7 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-12 | Favourites and comparison choices stay in the visitor's browser and are never sent | No accounts, no personal data | M4 |
 | T-13 | A video names one hotel or one city. A hotel's video is hidden whenever the hotel is. Someone else's video needs a credit and a recorded permission before it can be published | FR-009 and the rights rules, kept by the database | M5 |
 | T-14 | Visits are counted in our own database as daily totals, with no cookie, address, device or identifier. Searches without results are kept as text for 90 days, unless they could be a phone number or an e-mail. Weekly backups leave the counts out | Covers the events in FR-017 at no cost and keeps P-13. It counts visits, not people, and someone determined could inflate the totals, so no decision should rest on them alone | M5 |
+| T-15 | A report holds a type, a note, the hotel and an optional e-mail. Only the owner reads it. The e-mail is erased when the report is closed or after 180 days, and closed reports are deleted after 90 days. Reports stay out of the change log and the backups. The limit is 100 a day for everyone together | Covers FR-019 with the least personal data, and needs no visitor tracking to limit abuse. The cost is that a flood can block real reports for a day, and a lost database loses open reports | M5 |
 
 ## 3. Open questions
 

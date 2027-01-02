@@ -217,6 +217,23 @@ try {
   await page.goto('http://localhost:4300/admin/#/numbers');
   await page.locator('section').filter({ hasText: 'أكتر فنادق اتفتحت' }).getByText('فندق النموذج').waitFor();
   await page.locator('section').filter({ hasText: 'جم منين؟' }).getByText('كتبوا اللينك أو فتحوه من برنامج').waitFor();
+
+  // The report form is closed on the live site. This test opens it, sends a report and closes that.
+  await visitor.goto('http://localhost:4300/hotels/demo-hotel/');
+  await visitor.getByText('لقيتوا حاجة غلط؟ بلّغونا').click();
+  await visitor.getByRole('button', { name: 'ابعتوا البلاغ' }).click();
+  await visitor.getByText('اختاروا نوع المشكلة.').waitFor();
+  await visitor.getByLabel('إيه المشكلة؟').selectOption('wrong_info');
+  await visitor.getByLabel('اكتبوا التفاصيل').fill('بلاغ تجريبي عن الفندق');
+  await visitor.getByLabel('الإيميل').fill('visitor@example.com');
+  await visitor.getByRole('button', { name: 'ابعتوا البلاغ' }).click();
+  await visitor.getByText('وصلنا البلاغ').waitFor();
+  await page.goto('http://localhost:4300/admin/#/');
+  await page.getByRole('link', { name: 'البلاغات (1)' }).click();
+  await page.getByText('بلاغ تجريبي عن الفندق').waitFor();
+  await page.getByRole('link', { name: 'visitor@example.com' }).waitFor();
+  await page.getByRole('button', { name: 'اتصلّحت' }).click();
+  await page.getByText('مفيش بلاغات مفتوحة.').waitFor();
   await page.goto(editor);
   await page.getByText('ظاهر على الموقع دلوقتي.').waitFor();
 

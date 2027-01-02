@@ -6,9 +6,11 @@ import { HotelGrid } from '@/components/HotelGrid';
 import { StructuredData } from '@/components/StructuredData';
 import { VideoGrid } from '@/components/VideoGrid';
 import { CompareButton, FavouriteButton } from '@/features/buttons';
+import { ReportForm } from '@/features/ReportForm';
 import { publicHotel, publicHotels, publicVideos } from '@/lib/catalogue';
 import { cityPath } from '@/lib/cities';
 import { breadcrumbs, hotelData, pageMetadata, shorten } from '@/lib/seo';
+import { REPORTS_OPEN } from '@/lib/site';
 import { CITY_NAMES } from '@/lib/text';
 
 interface Props {
@@ -65,6 +67,7 @@ export default async function HotelPage({ params }: Props) {
             </section>
           )}
         />
+        {REPORTS_OPEN && <div className="mt-9 px-4 md:px-0"><ReportForm hotel={hotel.slug} /></div>}
         {others.length > 0 && (
           <section className="mt-14 px-4 md:px-0" aria-labelledby="others">
             <h2 id="others" className="mb-5 text-2xl md:text-[28px]">فنادق تانية في {CITY_NAMES[hotel.city]}</h2>
