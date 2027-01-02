@@ -71,6 +71,16 @@ try {
     await page.getByText('اتحفظ.').waitFor();
   };
   const today = new Date().toISOString().slice(0, 10);
+
+  // Connect the site. The workflow points Cloudflare's address at this machine, where
+  // nothing answers, so the link is saved and the admin must say the call failed.
+  await fill('لينك Deploy Hook', 'https://example.com/not-a-hook');
+  await page.getByRole('button', { name: 'وصّل الموقع' }).click();
+  await page.getByText(/ده مش لينك Deploy Hook/).waitFor();
+  await fill('لينك Deploy Hook', 'https://api.cloudflare.com/client/v4/workers/builds/deploy_hooks/test');
+  await page.getByRole('button', { name: 'وصّل الموقع' }).click();
+  await page.getByText(/Cloudflare رفض آخر تحديث/).waitFor();
+
   await page.getByRole('link', { name: 'ضيف فندق' }).click();
   await title('فندق جديد');
   await page.getByRole('button', { name: 'احفظ' }).click();
@@ -147,9 +157,6 @@ try {
 
   await page.getByRole('link', { name: 'كل الفنادق' }).click();
   await title('الفنادق');
-  await fill('لينك Deploy Hook', 'https://example.com/not-a-hook');
-  await page.getByRole('button', { name: 'وصّل الموقع' }).click();
-  await page.getByText(/ده مش لينك Deploy Hook/).waitFor();
   await page.getByRole('link', { name: 'فندق النموذج' }).waitFor();
 
   await page.getByRole('button', { name: 'خروج' }).click();

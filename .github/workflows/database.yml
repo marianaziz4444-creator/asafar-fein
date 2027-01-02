@@ -32,6 +32,8 @@ jobs:
           curl -fsS "$API_URL/auth/v1/admin/users" -H "apikey: $SECRET_KEY" -H 'content-type: application/json' \
             -d "{\"email\":\"$E2E_EMAIL\",\"password\":\"$E2E_PASSWORD\",\"email_confirm\":true}" > /dev/null
           psql "$DB_URL" -Atc 'select private.make_first_owner()'
+          # Calls to Cloudflare must never leave this machine.
+          docker exec -u root supabase_db_asafar-fein sh -c 'echo "127.0.0.1 api.cloudflare.com" >> /etc/hosts'
           cd app
           npm ci --silent
           npm install --silent --no-save playwright-core@1.60.0
