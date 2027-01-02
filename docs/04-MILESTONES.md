@@ -91,6 +91,16 @@ The home search bar arrives with filters in M4. Until then the home page offers 
 
 Sorting is by closeness to the search, or by name. There is no sorting by rating or price, because neither is recorded.
 
+### M5 progress
+
+- [x] Part 1 built: video library, videos on the home, city and hotel pages, and a video screen in the admin (one new table). `/video-test/` removed
+- [ ] Part 1 switched on: eighth migration applied; first owned video published
+- [ ] Part 2: page titles and descriptions, canonical links, sitemap and structured data; cookieless analytics and events
+- [ ] Part 3: report form, switched off until Q-04 is answered; drafts of the legal pages
+- [ ] 16 hotels verified (content)
+
+There is no page for each video: every video plays in the library and on the page of the hotel or city it shows.
+
 M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
 
 ## 3. Launch gates

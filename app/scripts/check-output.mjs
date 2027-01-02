@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 
 const root = process.argv[2] ?? 'out';
 const hotels = JSON.parse(readFileSync('src/data/hotels.json', 'utf8'));
+const videos = JSON.parse(readFileSync('src/data/videos.json', 'utf8'));
 const files = readdirSync(root, { recursive: true })
   .map((f) => join(root, f))
   .filter((f) => statSync(f).isFile());
@@ -24,6 +25,7 @@ for (const hotel of hotels) {
   if (hotel.publication === 'published' && hotel.verification === 'verified') continue;
   if (live.includes(hotel)) problems.push(`${hotel.slug}: has a page`);
   for (const [file, text] of pages) {
+    for (const { hotel: slug, title } of videos) if (slug === hotel.slug && text.includes(title)) problems.push(`${slug}: its video is in ${file}`);
     if (text.includes(hotel.slug) || text.includes(hotel.name)) problems.push(`${hotel.slug}: mentioned in ${file}`);
   }
 }

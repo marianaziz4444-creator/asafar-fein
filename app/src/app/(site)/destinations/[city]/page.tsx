@@ -7,7 +7,8 @@ import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
-import { cityIntro, publicHotels } from '@/lib/catalogue';
+import { VideoGrid } from '@/components/VideoGrid';
+import { cityIntro, publicHotels, publicVideos } from '@/lib/catalogue';
 import { CITIES } from '@/lib/cities';
 import { countHotels } from '@/lib/text';
 
@@ -35,6 +36,7 @@ export default async function CityPage({ params }: Props) {
   const city = await find(params);
   if (!city) notFound();
   const hotels = publicHotels(city.city);
+  const videos = publicVideos().filter((video) => video.city === city.city).slice(0, 4);
   const intro = cityIntro(city.city);
 
   return (
@@ -66,6 +68,12 @@ export default async function CityPage({ params }: Props) {
             </>
           )}
         </section>
+        {videos.length > 0 && (
+          <section className="mt-16" aria-labelledby="videos">
+            <h2 id="videos" className="mb-5 text-2xl md:text-[28px]">فيديوهات من {city.name}</h2>
+            <VideoGrid videos={videos} />
+          </section>
+        )}
         <section className="mt-16" aria-labelledby="other">
           <h2 id="other" className="mb-3 text-2xl md:text-[28px]">ولا تحبوا البحر التاني؟</h2>
           {CITIES.filter((one) => one !== city).map((one) => <CityTile key={one.city} city={one} />)}

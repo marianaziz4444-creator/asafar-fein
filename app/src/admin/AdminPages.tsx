@@ -6,6 +6,8 @@ import { CityEditor } from './CityEditor';
 import { HotelEditor } from './HotelEditor';
 import { HotelList } from './HotelList';
 import type { Role } from './session';
+import { VideoEditor } from './VideoEditor';
+import { VideoList } from './VideoList';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
@@ -18,6 +20,10 @@ export function AdminPages({ role }: { role: Role }) {
   const id = /^#\/hotel\/([0-9a-f-]{36})$/.exec(route)?.[1];
   const city = /^#\/city\/(hurghada|sharm)$/.exec(route)?.[1] as City | undefined;
   if (city) return <CityEditor key={city} city={city} role={role} />;
+  const video = /^#\/video\/([0-9a-f-]{36})$/.exec(route)?.[1];
+  if (route === '#/videos') return <VideoList />;
+  if (route === '#/video/new') return <VideoEditor key="new-video" role={role} />;
+  if (video) return <VideoEditor key={video} id={video} role={role} />;
   if (route === '#/new') return <HotelEditor key="new" role={role} />;
   if (id) return <HotelEditor key={id} id={id} role={role} />;
   return <HotelList role={role} />;

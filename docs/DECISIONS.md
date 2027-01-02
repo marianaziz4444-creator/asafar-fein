@@ -69,6 +69,7 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-10 | Only the owner edits a city introduction, and it needs a source and date to be published | It is public at once, as in T-02 | M3 |
 | T-11 | Search, filters and comparison run in the browser on the list already in the page, with no search service | Free, fast for tens of hotels, and never shows a hidden hotel. Revisit above a few hundred hotels | M4 |
 | T-12 | Favourites and comparison choices stay in the visitor's browser and are never sent | No accounts, no personal data | M4 |
+| T-13 | A video names one hotel or one city. A hotel's video is hidden whenever the hotel is. Someone else's video needs a credit and a recorded permission before it can be published | FR-009 and the rights rules, kept by the database | M5 |
 
 ## 3. Open questions
 

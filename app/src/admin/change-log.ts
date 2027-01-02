@@ -44,6 +44,7 @@ function describe({ table_name, action, before, after }: LogRow): string[] {
     if (before?.status !== after.status) return [after.status === 'approved' ? 'صورة اتعتمدت' : 'صورة اتشالت'];
     return ['بيانات صورة اتعدّلت'];
   }
+  if (table_name === 'videos') return [`فيديو ${action === 'insert' ? 'اتضاف' : 'اتعدّل'}: ${after.title}`];
   if (action === 'insert') return ['الفندق اتضاف'];
   const lines: string[] = [];
   const changed = (key: string) => JSON.stringify(before?.[key]) !== JSON.stringify(after[key]);

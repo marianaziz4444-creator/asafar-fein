@@ -6,7 +6,8 @@ import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
-import { publicHotels } from '@/lib/catalogue';
+import { VideoGrid } from '@/components/VideoGrid';
+import { publicHotels, publicVideos } from '@/lib/catalogue';
 import { CITIES } from '@/lib/cities';
 
 const TILES = [
@@ -17,6 +18,7 @@ const TILES = [
 
 export default function HomePage() {
   const hotels = publicHotels().slice(0, 4);
+  const videos = publicVideos().slice(0, 4);
   return (
     <>
       <div className="relative h-[520px] overflow-hidden bg-ink md:h-[560px]">
@@ -89,6 +91,14 @@ export default function HomePage() {
             <HotelGrid hotels={hotels} />
           )}
         </section>
+
+        {videos.length > 0 && (
+          <section className="wrap mt-16" aria-labelledby="videos">
+            <h2 id="videos" className="text-2xl md:text-[28px]">شوفوا المكان قبل ما تختاروا</h2>
+            <Link href="/videos/" className="mb-3 inline-flex min-h-11 items-center font-medium text-action underline">كل الفيديوهات</Link>
+            <VideoGrid videos={videos} />
+          </section>
+        )}
       </main>
     </>
   );

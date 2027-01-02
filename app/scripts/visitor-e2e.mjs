@@ -1,5 +1,5 @@
 // Walks the main journey of a visitor through the site built from the demo hotels:
-// search, filters, favourites, comparison. Run after "npm run check" with HOTELS_FILE set.
+// search, filters, favourites, comparison, videos. Run after "npm run check" with HOTELS_FILE set.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -97,11 +97,29 @@ try {
   await friend.getByText(/مش موجود على الموقع دلوقتي/).waitFor();
   expect(!(await friend.content()).includes('فندق متوقف'), 'A hidden hotel was named.');
 
+  // Videos: nothing reaches YouTube or Facebook before the press, and only the chosen one after it.
+  const outside = [];
+  await context.route(/youtube|facebook/, (route) => {
+    outside.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto(`${SITE}/videos/`);
+  await narrow('Videos');
+  await button('شرم الشيخ').click();
+  await page.getByRole('heading', { name: 'الغردقة بالليل' }).waitFor({ state: 'detached' });
+  await page.goto(`${SITE}/hotels/shams-demo/`);
+  await page.getByRole('heading', { name: 'شوفوا الفندق بالفيديو' }).waitFor();
+  await page.waitForLoadState('networkidle');
+  expect(outside.length === 0, 'A video site was called before the press.');
+  await page.getByRole('button', { name: /شغّلوا الفيديو/ }).click();
+  await page.locator('iframe').waitFor();
+  expect(outside.length === 1 && outside[0].startsWith('https://www.youtube-nocookie.com/embed/aaaaaaaaaaa'), 'The wrong player was opened.');
+
   // Without scripts the whole list is still there.
   const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await plain.goto(`${SITE}/hotels/`);
   expect((await plain.getByRole('article').count()) === 3, 'The list needs scripts.');
-  console.log('OK: search, filters, favourites and comparison work from start to finish.');
+  console.log('OK: search, filters, favourites, comparison and videos work from start to finish.');
 } finally {
   await browser.close();
   server.close();

@@ -1,3 +1,5 @@
+import type { City } from './hotel';
+
 export interface VideoLink {
   provider: 'youtube' | 'facebook';
   /** Clean public address, also used for the "open it there" link. */
@@ -5,6 +7,20 @@ export interface VideoLink {
   /** Only YouTube players need it. */
   id?: string;
   vertical: boolean;
+}
+
+/** A published video as the pages use it. */
+export interface PublicVideo {
+  title: string;
+  summary?: string;
+  link: VideoLink;
+  city: City;
+  /** Set when it shows one hotel, and only if that hotel is public. */
+  hotel?: { slug: string; name: string; photo?: string };
+  /** The maker's name when the video is not ours. */
+  credit?: string;
+  /** ISO date, YYYY-MM-DD. */
+  filmedOn?: string;
 }
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

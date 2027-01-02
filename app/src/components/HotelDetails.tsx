@@ -19,7 +19,7 @@ const MAIN_FACTS: { key: FactKey; Icon: typeof Waves }[] = [
 const OTHER_FACTS = FACT_KEYS.filter((key) => !MAIN_FACTS.some((main) => main.key === key));
 
 /** The body of a hotel page. The admin preview shows this same component. */
-export function HotelDetails({ hotel, actions }: { hotel: Hotel; actions?: React.ReactNode }) {
+export function HotelDetails({ hotel, actions, videos }: { hotel: Hotel; actions?: React.ReactNode; videos?: React.ReactNode }) {
   const [cover, ...more] = hotel.photos ?? [];
   const credits = [...new Set(hotel.photos?.map((photo) => photo.credit).filter(Boolean))];
   const map = hotel.latitude != null && hotel.longitude != null
@@ -98,6 +98,8 @@ export function HotelDetails({ hotel, actions }: { hotel: Hotel; actions?: React
             {credits.length > 0 && <p className="mt-2 text-[15px] text-muted">الصور من: {credits.join('، ')}</p>}
           </section>
         )}
+
+        {videos}
 
         <section className="mt-9" aria-labelledby="facts">
           <h2 id="facts" className="text-2xl md:text-[28px]">فيه إيه في الفندق؟</h2>

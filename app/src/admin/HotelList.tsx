@@ -46,10 +46,13 @@ export function HotelList({ role }: { role: Role }) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl">الفنادق</h1>
-        <a href="#/new" className={button.primary}>
-          <Plus aria-hidden size={20} />
-          ضيف فندق
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <a href="#/videos" className={button.outline}>الفيديوهات</a>
+          <a href="#/new" className={button.primary}>
+            <Plus aria-hidden size={20} />
+            ضيف فندق
+          </a>
+        </div>
       </div>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         {(['hurghada', 'sharm'] as const).map((city) => (

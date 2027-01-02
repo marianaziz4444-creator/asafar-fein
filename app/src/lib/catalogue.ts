@@ -1,6 +1,8 @@
 import cities from '@/data/destinations.json';
 import records from '@/data/hotels.json';
+import clips from '@/data/videos.json';
 import type { City, Hotel } from '@/domain/hotel';
+import { parseVideoUrl, type PublicVideo } from '@/domain/video';
 import { isPublic } from '@/domain/visibility';
 
 /**
@@ -27,6 +29,21 @@ export function listedHotels() {
 
 export function publicHotel(slug: string): Hotel | undefined {
   return publicHotels().find((h) => h.slug === slug);
+}
+
+interface Clip extends Pick<PublicVideo, 'title' | 'summary' | 'city' | 'credit' | 'filmedOn'> {
+  url: string;
+  hotel?: string;
+}
+
+/** Newest first. A video of a hotel that is not public is left out with it. */
+export function publicVideos(): PublicVideo[] {
+  return (clips as Clip[]).flatMap(({ url, hotel: slug, ...rest }) => {
+    const link = parseVideoUrl(url);
+    const hotel = slug ? publicHotel(slug) : undefined;
+    if (!link || (slug && !hotel)) return [];
+    return [{ ...rest, link, hotel: hotel && { slug: hotel.slug, name: hotel.name, photo: hotel.photos?.[0]?.small } }];
+  });
 }
 
 export interface CityIntro {

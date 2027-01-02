@@ -1,4 +1,4 @@
-// Writes src/data/hotels.json and destinations.json, which the pages are built from. It normally asks the
+// Writes the files in src/data, which the pages are built from. It normally asks the
 // database, which answers only with hotels visitors may see. If that fails the build
 // stops and the last good version stays online.
 // Approved photos are copied into public/photos in two sizes, without hidden details such
@@ -19,7 +19,7 @@ async function ask(name) {
     signal: AbortSignal.timeout(15000),
   });
   // The site can be newer than the database for a while, until its update is applied.
-  if (response.status === 404 && name === 'public_destinations') return {};
+  if (response.status === 404 && name === 'public_videos') return [];
   if (!response.ok) throw new Error(`The database answered ${response.status}.`);
   return response.json();
 }
@@ -67,6 +67,7 @@ const file = process.env.HOTELS_FILE;
 const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatiently('public_hotels');
 if (!Array.isArray(hotels)) throw new Error('The database did not answer with a list.');
 const destinations = file ? JSON.parse(readFileSync('tests/demo-destinations.json', 'utf8')) : await askPatiently('public_destinations');
+const videos = file ? JSON.parse(readFileSync('tests/demo-videos.json', 'utf8')) : await askPatiently('public_videos');
 rmSync('public/photos', { recursive: true, force: true });
 if (!file) {
   mkdirSync('public/photos', { recursive: true });
@@ -75,4 +76,5 @@ if (!file) {
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/hotels.json', JSON.stringify(hotels, null, 2));
 writeFileSync('src/data/destinations.json', JSON.stringify(destinations, null, 2));
+writeFileSync('src/data/videos.json', JSON.stringify(videos, null, 2));
 console.log(`${hotels.length} hotels from ${file ?? 'the database'}.`);

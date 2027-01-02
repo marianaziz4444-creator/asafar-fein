@@ -6,17 +6,21 @@ import { playerUrl, type VideoLink } from '@/domain/video';
 
 const NAMES = { youtube: 'يوتيوب', facebook: 'فيسبوك' };
 
-/** Nothing is requested from YouTube or Facebook until the visitor presses play (P-13). */
-export function VideoPlayer({ video, title }: { video: VideoLink; title: string }) {
+/**
+ * "photo" is an approved photo of the hotel, shown until the video starts. A tall video
+ * takes its full height only then, so a list of them stays short.
+ * Nothing is requested from YouTube or Facebook until the visitor presses play (P-13).
+ */
+export function VideoPlayer({ video, title, photo }: { video: VideoLink; title: string; photo?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [src, setSrc] = useState<string>();
   const name = NAMES[video.provider];
 
   return (
-    <div className={video.vertical ? 'max-w-90' : ''}>
+    <div className={src && video.vertical ? 'max-w-90' : ''}>
       <div
         ref={box}
-        className={`relative overflow-hidden rounded-card bg-ink text-white ${video.vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
+        className={`relative overflow-hidden rounded-card ${src ? 'bg-ink' : 'bg-sky-sheet'} ${!src ? 'aspect-[4/3]' : video.vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
       >
         {src ? (
           <iframe
@@ -32,20 +36,27 @@ export function VideoPlayer({ video, title }: { video: VideoLink; title: string 
         ) : (
           <button
             type="button"
-            onClick={() => setSrc(playerUrl(video, box.current?.clientWidth ?? 328))}
-            className="on-photo absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-4 p-5 text-center outline-offset-[-6px] focus-visible:outline-white"
+            onClick={() => setSrc(playerUrl(video, Math.min(box.current?.clientWidth ?? 328, video.vertical ? 360 : Infinity)))}
+            className={`${photo ? 'on-photo text-white' : ''} absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 p-4 text-center outline-offset-[-6px]`}
           >
-            <span className="grid size-18 place-items-center rounded-full bg-action">
-              <Play aria-hidden size={32} className="ms-1 fill-white" />
+            {photo && (
+              <>
+                <img src={photo} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                <span className="absolute inset-0 bg-ink/50" />
+              </>
+            )}
+            <span className="relative grid size-16 place-items-center rounded-full bg-action text-white">
+              <Play aria-hidden size={28} className="ms-1 fill-white" />
             </span>
-            <span className="text-lg font-semibold">{title}</span>
-            <span className="text-[15px]">لما تشغّلوه، {name} هيعرف إنكم فتحتوا الفيديو.</span>
+            <span className="sr-only">شغّلوا الفيديو: {title}.</span>
+            <span className="relative text-[15px]">لما تشغّلوه، {name} هيعرف إنكم فتحتوا الفيديو.</span>
           </button>
         )}
       </div>
-      <a href={video.url} rel="noopener" className="mt-1 inline-flex min-h-11 items-center gap-2 underline">
-        <ExternalLink aria-hidden size={18} />
+      <a href={video.url} rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-[15px] underline">
+        <ExternalLink aria-hidden size={17} />
         مش شغال؟ افتحوه على {name}
+        <span className="sr-only">: {title}</span>
       </a>
     </div>
   );

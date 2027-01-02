@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CHANNELS } from '@/lib/channels';
 import { CITIES, cityPath } from '@/lib/cities';
 
 const GROUPS = [
-  { title: 'الفنادق', links: [{ href: '/hotels/', label: 'كل الفنادق' }, ...CITIES.map(({ city, name }) => ({ href: cityPath(city), label: name }))] },
+  { title: 'الفنادق', links: [{ href: '/hotels/', label: 'كل الفنادق' }, ...CITIES.map(({ city, name }) => ({ href: cityPath(city), label: name })), { href: '/videos/', label: 'فيديوهات' }] },
   { title: 'الموقع', links: [{ href: '/favourites/', label: 'المفضلة' }, { href: '/compare/', label: 'المقارنة' }, { href: '/how-we-verify/', label: 'بنتأكد إزاي؟' }, { href: '/about/', label: 'عن الموقع' }] },
-  { title: 'تابعونا', links: [{ href: 'https://www.facebook.com/asafr.fyn', label: 'فيسبوك' }, { href: 'https://www.youtube.com/@asafer_fen', label: 'يوتيوب' }] },
+  { title: 'تابعونا', links: CHANNELS },
 ];
 
 export function Footer() {

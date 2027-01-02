@@ -1,0 +1,6 @@
+[
+  { "title": "جولة في شط منتجع شمس النموذج", "summary": "مثال: الشط والبيسين من الصبح لحد المغرب.", "url": "https://www.youtube.com/shorts/aaaaaaaaaaa", "city": "hurghada", "hotel": "shams-demo", "owner": "own", "filmedOn": "2026-12-05" },
+  { "title": "يوم في شرم الشيخ", "url": "https://www.youtube.com/watch?v=bbbbbbbbbbb", "city": "sharm", "owner": "partner", "credit": "مثال: صاحب الفيديو" },
+  { "title": "الغردقة بالليل", "url": "https://www.facebook.com/reel/1234567890", "city": "hurghada", "owner": "own" },
+  { "title": "المفروض الفيديو ده ما يظهرش", "url": "https://www.youtube.com/shorts/ccccccccccc", "city": "hurghada", "hotel": "suspended-demo", "owner": "own" }
+]

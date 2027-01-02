@@ -97,6 +97,26 @@ try {
   await page.getByRole('link', { name: 'كل الفنادق' }).click();
   await title('الفنادق');
 
+  // A video of the city: a page link is refused, and the saved address is tidy.
+  await page.getByRole('link', { name: 'الفيديوهات' }).click();
+  await title('الفيديوهات');
+  await page.getByRole('link', { name: 'ضيف فيديو' }).click();
+  await title('فيديو جديد');
+  await fill('لينك الفيديو', 'https://www.youtube.com/@asafer_fen');
+  await fill('العنوان', 'فيديو النموذج');
+  await page.getByLabel('بيعرض إيه؟', { exact: true }).selectOption('sharm');
+  await page.getByLabel('مين صوّره؟', { exact: true }).selectOption('own');
+  await page.getByRole('button', { name: 'انشر الفيديو' }).click();
+  await page.getByText(/مش لفيديو واحد/).waitFor();
+  await fill('لينك الفيديو', 'https://youtube.com/shorts/aaaaaaaaaaa?si=tracking');
+  await page.getByRole('button', { name: 'انشر الفيديو' }).click();
+  await page.getByText('اتحفظ، وهيظهر على الموقع خلال دقايق.').waitFor();
+  if ((await page.getByLabel('لينك الفيديو', { exact: true }).inputValue()) !== 'https://www.youtube.com/shorts/aaaaaaaaaaa') throw new Error('The address was not tidied.');
+  await page.getByRole('link', { name: 'كل الفيديوهات' }).click();
+  await page.getByRole('link', { name: 'فيديو النموذج' }).waitFor();
+  await page.getByRole('link', { name: 'كل الفنادق' }).click();
+  await title('الفنادق');
+
   await page.getByRole('link', { name: 'ضيف فندق' }).click();
   await title('فندق جديد');
   await page.getByRole('button', { name: 'احفظ' }).click();
@@ -189,6 +209,7 @@ try {
   await visitor.getByText('مفيش Diving جوه الفندق').waitFor();
   await visitor.goto('http://localhost:4300/destinations/sharm/');
   await visitor.getByText(/مقدمة تجريبية طويلة/).waitFor();
+  await visitor.getByRole('heading', { name: 'فيديو النموذج' }).waitFor();
 
   await fill('وصف الفندق', 'قصير');
   await page.getByRole('button', { name: 'احفظ' }).click();
