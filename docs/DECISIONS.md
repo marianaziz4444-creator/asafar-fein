@@ -65,6 +65,8 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-06 | Photos are stored privately. The build copies approved photos of public hotels into the site in two sizes. A photo that cannot be read is left out instead of stopping the build | Suspending a hotel removes its photos too, and a missing photo must never keep a suspended hotel online | M2 |
 | T-07 | Every photo records who gave permission, where it is and when. The owner approves each one as showing this exact hotel. The browser shrinks photos and removes hidden details, such as location, before upload | P-10 and the PRD rule on exact-property photos | M2 |
 | T-08 | A weekly copy holds hotels, facts, photo records, history and public photos. Accounts and the secret site link are left out and set up again after a restore. Withdrawn photos are removed from the latest copy, but stay in the private repository's history until it is cleaned | Keeps passwords and two-step secrets out of backups | M2 |
+| T-09 | Each pro or con points to one recorded "yes" or "no" fact, or to a dated visit by the team. The database refuses anything else, and hides a point whose fact loses its answer | Enforces P-12 | M3 |
+| T-10 | Only the owner edits a city introduction, and it needs a source and date to be published | It is public at once, as in T-02 | M3 |
 
 ## 3. Open questions
 
