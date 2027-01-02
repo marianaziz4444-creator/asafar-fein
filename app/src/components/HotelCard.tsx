@@ -1,7 +1,7 @@
 import { MapPin, Star, Utensils, Waves } from 'lucide-react';
 import Link from 'next/link';
 import type { Hotel } from '@/domain/hotel';
-import { Term } from '@/lib/text';
+import { countStars, Term } from '@/lib/text';
 import { HotelPhoto } from './HotelPhoto';
 import { PhotoPending } from './PhotoPending';
 
@@ -27,7 +27,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
         </span>
         {hotel.stars && (
           <span className="flex items-center gap-1 font-semibold whitespace-nowrap">
-            {hotel.stars.count} نجوم
+            {countStars(hotel.stars.count)}
             <Star aria-hidden size={16} className="fill-star text-star" />
           </span>
         )}

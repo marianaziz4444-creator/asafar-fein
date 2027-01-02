@@ -84,7 +84,9 @@
         "small": "/images/city-sharm.webp",
         "alt": "مثال: شعب مرجانية"
       }
-    ]
+    ],
+    "latitude": 27.1,
+    "longitude": 33.85
   },
   {
     "slug": "mawga-demo",
@@ -98,7 +100,6 @@
       "source": "دليل الوزارة، يونيو 2022"
     },
     "summary": "فندق مثال قريب من المطاعم والمحلات في وسط الغردقة.",
-    "officialUrl": "https://example.com/",
     "verification": "verified",
     "publication": "published",
     "officialRecord": {

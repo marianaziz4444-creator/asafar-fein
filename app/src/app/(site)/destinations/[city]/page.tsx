@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { CityTile } from '@/components/CityTile';
+import { Header } from '@/components/Header';
+import { HotelGrid } from '@/components/HotelGrid';
+import { HotelsPending } from '@/components/HotelsPending';
+import { publicHotels } from '@/lib/catalogue';
+import { CITIES } from '@/lib/cities';
+import { countHotels } from '@/lib/text';
+
+interface Props {
+  params: Promise<{ city: string }>;
+}
+
+export const dynamicParams = false;
+
+export const generateStaticParams = () => CITIES.map(({ city }) => ({ city }));
+
+const find = async (params: Props['params']) => {
+  const { city } = await params;
+  return CITIES.find((one) => one.city === city);
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const city = await find(params);
+  return city
+    ? { title: `فنادق ${city.name}`, description: `فنادق ${city.name} اللي راجعنا ترخيصها، وكل معلومة بمصدرها وتاريخها.` }
+    : {};
+}
+
+export default async function CityPage({ params }: Props) {
+  const city = await find(params);
+  if (!city) notFound();
+  const hotels = publicHotels(city.city);
+
+  return (
+    <>
+      <div className="relative h-90 overflow-hidden bg-ink md:h-105">
+        <Image src={city.image} alt="" fill priority className="object-cover" />
+        <div className="absolute inset-0 bg-linear-to-b from-ink/60 via-ink/25 to-ink/65" />
+        <div className="relative flex h-full flex-col">
+          <Header current={city.city} onPhoto />
+          <div className="wrap mt-auto pb-7 text-white [text-shadow:0_2px_14px_#231a4a99] md:pb-9">
+            <h1 className="text-4xl md:text-6xl">{city.name}</h1>
+            <p className="mt-1 text-lg font-medium">من المناطق اللي بندوّر فيها: {city.areas.join('، ')}</p>
+          </div>
+        </div>
+      </div>
+      <main id="main" className="wrap">
+        <section className="pt-10" aria-labelledby="hotels">
+          <h2 id="hotels" className="text-2xl md:text-[28px]">فنادق راجعناها في {city.name}</h2>
+          {hotels.length === 0 ? (
+            <div className="mt-4"><HotelsPending /></div>
+          ) : (
+            <>
+              <p className="mb-5 text-muted">{countHotels(hotels.length)}</p>
+              <HotelGrid hotels={hotels} />
+            </>
+          )}
+        </section>
+        <section className="mt-16" aria-labelledby="other">
+          <h2 id="other" className="mb-3 text-2xl md:text-[28px]">ولا تحبوا البحر التاني؟</h2>
+          {CITIES.filter((one) => one !== city).map((one) => <CityTile key={one.city} city={one} />)}
+        </section>
+      </main>
+    </>
+  );
+}

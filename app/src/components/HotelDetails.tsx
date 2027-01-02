@@ -1,7 +1,9 @@
-import { Baby, ExternalLink, MapPin, ShieldCheck, Star, Utensils, Waves, WavesLadder } from 'lucide-react';
+import { Baby, ExternalLink, Map, MapPin, ShieldCheck, Star, Utensils, Waves, WavesLadder } from 'lucide-react';
 import Link from 'next/link';
 import { FACT_KEYS, type FactKey, type Hotel } from '@/domain/hotel';
-import { CITY_NAMES, FACT_LABELS, formatDate, Term } from '@/lib/text';
+import { sourceNotes } from '@/domain/sources';
+import { cityPath } from '@/lib/cities';
+import { CITY_NAMES, countStars, FACT_LABELS, formatDate, Term } from '@/lib/text';
 import { button } from './button';
 import { FactValue } from './FactValue';
 import { HotelPhoto } from './HotelPhoto';
@@ -19,6 +21,8 @@ const OTHER_FACTS = FACT_KEYS.filter((key) => !MAIN_FACTS.some((main) => main.ke
 export function HotelDetails({ hotel }: { hotel: Hotel }) {
   const [cover, ...more] = hotel.photos ?? [];
   const credits = [...new Set(hotel.photos?.map((photo) => photo.credit).filter(Boolean))];
+  const map = hotel.latitude != null && hotel.longitude != null
+    && `https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`;
   return (
     <>
       {cover ? (
@@ -29,13 +33,13 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
 
       <section className="relative -mt-8 grid items-center gap-7 rounded-block bg-sky-sheet px-4 py-5 md:mt-4 md:p-7 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <Link href="/hotels/" className="inline-flex min-h-11 items-center">كل الفنادق</Link>
+          <Link href={cityPath(hotel.city)} className="inline-flex min-h-11 items-center">كل فنادق {CITY_NAMES[hotel.city]}</Link>
           <h1 className="text-3xl md:text-5xl">{hotel.name}</h1>
           <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-[17px]">
             {hotel.stars && (
               <span className="flex items-center gap-2">
                 <Star aria-hidden size={19} className="fill-star text-star" />
-                {hotel.stars.count} نجوم في {hotel.stars.source}
+                {countStars(hotel.stars.count)} في {hotel.stars.source}
               </span>
             )}
             <span className="flex items-center gap-2">
@@ -55,11 +59,13 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
               </div>
             ))}
           </dl>
-          {hotel.officialUrl && (
+          {hotel.officialUrl ? (
             <a href={hotel.officialUrl} className={button.primary} rel="noopener">
               <ExternalLink aria-hidden size={20} />
               افتحوا موقع الفندق
             </a>
+          ) : (
+            <p className="text-muted">لسه ما عندناش لينك موقع الفندق الرسمي.</p>
           )}
         </div>
       </section>
@@ -69,7 +75,8 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
           <p className="mt-7 flex gap-2">
             <ShieldCheck aria-hidden size={24} className="shrink-0 text-success" />
             <span>
-              آخر مرة راجعنا الفندق كانت يوم {formatDate(hotel.recentConfirmation.on)}. ده معناه إن الفندق موجود ومترخّص، مش إننا بنضمن مستواه.
+              آخر مرة راجعنا الفندق كانت يوم {formatDate(hotel.recentConfirmation.on)}. ده معناه إن الفندق موجود ومترخّص، مش إننا بنضمن مستواه.{' '}
+              <Link href="/how-we-verify/" className="underline">بنتأكد إزاي؟</Link>
             </span>
           </p>
         )}
@@ -107,15 +114,37 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
           </dl>
         </section>
 
+        {(hotel.address || map) && (
+          <section className="mt-9" aria-labelledby="place">
+            <h2 id="place" className="text-2xl md:text-[28px]">الفندق فين؟</h2>
+            {hotel.address && <p className="mt-2">{hotel.address}</p>}
+            {map && (
+              <a href={map} className={`${button.outline} mt-3`} rel="noopener">
+                <Map aria-hidden size={20} />
+                افتحوا المكان على الخريطة
+              </a>
+            )}
+          </section>
+        )}
+
         <section className="mt-9" aria-labelledby="sources">
           <h2 id="sources" className="text-2xl md:text-[28px]">جبنا المعلومات منين؟</h2>
-          <ul className="mt-2 flex flex-col gap-1">
-            {[...new Set(
-              Object.values(hotel.facts)
-                .filter((f) => f.source && f.checkedOn)
-                .map((f) => `${f.source}، ${formatDate(f.checkedOn as string)}`),
-            )].map((text) => <li key={text}>{text}</li>)}
-          </ul>
+          <dl className="mt-1">
+            {hotel.officialRecord && (
+              <div className="border-b border-line py-3">
+                <dt className="font-semibold">{hotel.officialRecord.source}، {formatDate(hotel.officialRecord.on)}</dt>
+                <dd>إن الفندق متسجل رسمي</dd>
+              </div>
+            )}
+            {sourceNotes(hotel.facts).map(({ source, checkedOn, facts }) => (
+              <div key={`${source} ${checkedOn}`} className="border-b border-line py-3">
+                <dt className="font-semibold">{source}، {formatDate(checkedOn)}</dt>
+                <dd>
+                  {facts.map((key, i) => <span key={key}>{i > 0 && '، '}<Term>{FACT_LABELS[key]}</Term></span>)}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </>

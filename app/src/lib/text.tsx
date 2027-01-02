@@ -45,6 +45,12 @@ export function formatDate(iso: string): string {
   return dates.format(new Date(`${iso}T00:00:00Z`));
 }
 
+export function countStars(n: number): string {
+  if (n === 1) return 'نجمة واحدة';
+  if (n === 2) return 'نجمتين';
+  return `${n} نجوم`;
+}
+
 /** Arabic counting: one, two, 3 to 10, then 11 and up. */
 export function countHotels(n: number): string {
   if (n === 0) return 'مفيش فنادق لسه';

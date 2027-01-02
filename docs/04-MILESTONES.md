@@ -71,6 +71,13 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
 
+### M3 progress
+
+- [x] Part 1 built: a page for each city, "how we check", about, links in the header and footer. Hotel page completed: address and map link, which source covers which fact, other hotels in the same city, and a note when there is no official link
+- [ ] Part 2: city introductions with sources, and pros and cons (P-12), both edited in the admin (two new tables)
+- [ ] Checked on real phones, with and without photos
+- [ ] 8 hotels verified (content)
+
 M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
 
 ## 3. Launch gates

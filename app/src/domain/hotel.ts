@@ -42,6 +42,8 @@ export interface Hotel {
   city: City;
   area: string;
   address: string;
+  latitude?: number;
+  longitude?: number;
   /** Star class exactly as the Ministry directory lists it. */
   stars?: { count: 1 | 2 | 3 | 4 | 5; source: string };
   summary: string;

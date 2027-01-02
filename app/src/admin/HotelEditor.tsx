@@ -242,7 +242,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
             <Section title="الإثبات الرسمي" intro="إن الفندق مترخّص.">
               <Field label="جه منين؟" value={form.officialMethod} onChange={set('officialMethod')} options={OFFICIAL_METHODS} />
               <Field label="اسم الفندق زي ما هو مكتوب في الإثبات" value={form.officialName} onChange={set('officialName')} maxLength={200} />
-              <Field label="المصدر بالتفصيل" value={form.officialSource} onChange={set('officialSource')} maxLength={300} hint="مثال: دليل الوزارة، البحر الأحمر، يونيو 2022" />
+              <Field label="المصدر بالتفصيل" value={form.officialSource} onChange={set('officialSource')} maxLength={300} hint="مثال: دليل الوزارة، محافظة جنوب سيناء، يونيو 2022. ده بيظهر للزوار، فمن غير أسماء أشخاص أو أرقام تليفونات." />
               <Field label="راجعته يوم" type="date" max={today} value={form.officialOn} onChange={set('officialOn')} error={errors.officialOn} />
               <Field label="لينك المصدر (لو فيه)" type="url" value={form.officialUrlSource} onChange={set('officialUrlSource')} error={errors.officialUrlSource} ltr maxLength={500} />
             </Section>

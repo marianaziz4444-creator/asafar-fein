@@ -212,11 +212,14 @@ export function toHotel(form: HotelForm): Hotel {
     city: form.city || 'hurghada',
     area: row.area,
     address: row.address,
+    latitude: row.latitude ?? undefined,
+    longitude: row.longitude ?? undefined,
     stars: row.stars && row.stars_source ? { count: row.stars as 1 | 2 | 3 | 4 | 5, source: row.stars_source } : undefined,
     summary: row.summary,
     officialUrl: row.official_url && isLink(row.official_url) ? row.official_url : undefined,
     verification: 'pending',
     publication: 'draft',
+    officialRecord: row.official_source && row.official_on ? { source: row.official_source, on: row.official_on } : undefined,
     recentConfirmation:
       row.confirmation_source && row.confirmation_on ? { source: row.confirmation_source, on: row.confirmation_on } : undefined,
     facts: Object.fromEntries(

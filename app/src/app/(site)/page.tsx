@@ -1,22 +1,16 @@
-import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
-import { HotelCard } from '@/components/HotelCard';
+import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
-import type { City } from '@/domain/hotel';
 import { publicHotels } from '@/lib/catalogue';
-import { CITY_NAMES } from '@/lib/text';
+import { CITIES, cityPath } from '@/lib/cities';
 
 const TILES = [
   { image: 'tile-licensed', title: 'فنادق مترخّصة', text: 'بنراجع الترخيص قبل ما ننزّل أي فندق.' },
   { image: 'tile-dated', title: 'كل معلومة بتاريخها', text: 'جبناها منين وراجعناها إمتى.' },
   { image: 'tile-unknown', title: 'مش عارفين؟ هنقولكم', text: 'ما بنخمّنش، بنكتب إننا لسه بنسأل.' },
-];
-
-const CITIES: { city: City; image: string; areas: string }[] = [
-  { city: 'hurghada', image: 'city-hurghada', areas: 'سهل حشيش، مكادي باي، وسط الغردقة' },
-  { city: 'sharm', image: 'city-sharm', areas: 'نبق، خليج نعمة، شرم المية' },
 ];
 
 export default function HomePage() {
@@ -45,13 +39,13 @@ export default function HomePage() {
             className="relative mx-auto -mt-12 flex max-w-2xl flex-col gap-2 rounded-block bg-white p-3.5 shadow-search md:flex-row md:items-center md:rounded-full md:ps-7"
           >
             <p className="px-2 font-semibold md:flex-1">اختاروا المدينة:</p>
-            {CITIES.map(({ city }) => (
+            {CITIES.map(({ city, name }) => (
               <Link
                 key={city}
-                href={`/hotels/#${city}`}
+                href={cityPath(city)}
                 className="flex min-h-14 items-center justify-center rounded-full bg-action px-8 font-semibold text-white hover:bg-action-hover"
               >
-                {CITY_NAMES[city]}
+                {name}
               </Link>
             ))}
           </nav>
@@ -68,32 +62,14 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <p className="wrap mt-3">
+          <Link href="/how-we-verify/" className="inline-flex min-h-11 items-center font-medium text-action underline">بنتأكد من الفندق إزاي؟</Link>
+        </p>
 
-        <section className="wrap mt-16" aria-labelledby="cities">
+        <section className="wrap mt-12" aria-labelledby="cities">
           <h2 id="cities" className="mb-3 text-2xl md:text-[28px]">تحبوا أنهي بحر؟</h2>
           <div className="grid gap-6 md:grid-cols-2">
-            {CITIES.map(({ city, image, areas }) => (
-              <Link key={city} href={`/hotels/#${city}`} className="group relative block rounded-block pb-7 text-white no-underline">
-                <span className="relative block h-75 overflow-hidden rounded-block md:h-95">
-                  <Image
-                    src={`/images/${image}.webp`}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-ink/80 from-40% to-transparent px-7 pt-18 pb-12">
-                    <strong className="text-3xl leading-snug">{CITY_NAMES[city]}</strong>
-                    <span>{areas}</span>
-                  </span>
-                </span>
-                <span className="absolute start-7 bottom-0 flex items-center gap-3.5 rounded-full border-4 border-white bg-ink py-2 ps-6 pe-2.5 font-semibold">
-                  شوفوا الفنادق
-                  <span className="grid size-10 place-items-center rounded-full bg-sky-accent text-ink">
-                    <ArrowLeft aria-hidden size={18} strokeWidth={2.5} />
-                  </span>
-                </span>
-              </Link>
-            ))}
+            {CITIES.map((city) => <CityTile key={city.city} city={city} />)}
           </div>
         </section>
 
@@ -102,9 +78,7 @@ export default function HomePage() {
           {hotels.length === 0 ? (
             <HotelsPending />
           ) : (
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {hotels.map((hotel) => <HotelCard key={hotel.slug} hotel={hotel} />)}
-            </div>
+            <HotelGrid hotels={hotels} />
           )}
         </section>
       </main>
