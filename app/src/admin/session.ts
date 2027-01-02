@@ -67,5 +67,8 @@ const MESSAGES: Record<string, string> = {
 
 export function explain(error: unknown): string {
   const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
-  return MESSAGES[code] ?? 'مقدرناش نوصل للنظام. اتأكد من النت وجرّب تاني.';
+  if (MESSAGES[code]) return MESSAGES[code];
+  // The system answered, so blaming the connection would send the person the wrong way.
+  if (code) return `حصلت مشكلة في النظام نفسه، مش من النت. رقمها: ${code}`;
+  return 'مقدرناش نوصل للنظام. اتأكد من النت وجرّب تاني.';
 }
