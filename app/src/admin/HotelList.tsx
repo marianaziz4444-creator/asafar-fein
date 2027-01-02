@@ -61,6 +61,7 @@ export function HotelList({ role }: { role: Role }) {
         <div className="flex flex-wrap gap-3">
           {role === 'owner' && <a href="#/reports" className={button.outline}>البلاغات{openReports > 0 && ` (${openReports})`}</a>}
           <a href="#/numbers" className={button.outline}>الأرقام</a>
+          <a href="#/activities" className={button.outline}>الأماكن القريبة</a>
           <a href="#/videos" className={button.outline}>الفيديوهات</a>
           <a href="#/new" className={button.primary}>
             <Plus aria-hidden size={20} />

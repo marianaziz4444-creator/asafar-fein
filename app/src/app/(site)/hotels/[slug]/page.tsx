@@ -3,11 +3,12 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { HotelDetails } from '@/components/HotelDetails';
 import { HotelGrid } from '@/components/HotelGrid';
+import { NearbyPlaces } from '@/components/NearbyPlaces';
 import { StructuredData } from '@/components/StructuredData';
 import { VideoGrid } from '@/components/VideoGrid';
 import { CompareButton, FavouriteButton } from '@/features/buttons';
 import { ReportForm } from '@/features/ReportForm';
-import { publicHotel, publicHotels, publicVideos } from '@/lib/catalogue';
+import { placesNear, publicHotel, publicHotels, publicVideos } from '@/lib/catalogue';
 import { cityPath } from '@/lib/cities';
 import { breadcrumbs, hotelData, pageMetadata, shorten } from '@/lib/seo';
 import { REPORTS_OPEN } from '@/lib/site';
@@ -45,6 +46,8 @@ export default async function HotelPage({ params }: Props) {
   const others = publicHotels(hotel.city).filter(({ slug }) => slug !== hotel.slug).slice(0, 4);
   const videos = publicVideos().filter((video) => video.hotel?.slug === hotel.slug);
 
+  const places = placesNear(hotel.slug);
+
   return (
     <>
       <StructuredData data={hotelData(hotel)} />
@@ -60,6 +63,7 @@ export default async function HotelPage({ params }: Props) {
         <HotelDetails
           hotel={hotel}
           actions={<><FavouriteButton hotel={hotel} labelled /><CompareButton hotel={hotel} /></>}
+          nearby={places.length > 0 && <NearbyPlaces places={places} />}
           videos={videos.length > 0 && (
             <section className="mt-9" aria-labelledby="videos">
               <h2 id="videos" className="mb-3 text-2xl md:text-[28px]">شوفوا الفندق بالفيديو</h2>

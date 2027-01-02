@@ -1,0 +1,44 @@
+[
+  {
+    "name": "متحف النموذج",
+    "kind": "place",
+    "category": "museum",
+    "description": "مثال: متحف صغير عن تاريخ المدينة، والزيارة بتاخد حوالي ساعة.",
+    "area": "وسط الغردقة",
+    "officialUrl": "https://example.com/",
+    "source": "مثال: زيارة مننا",
+    "checkedOn": "2026-12-05",
+    "hotels": { "shams-demo": 16.4, "suspended-demo": 2 },
+    "photo": { "src": "/images/tile-dated.webp", "small": "/images/tile-dated.webp", "alt": "مثال: مدخل المتحف", "credit": "مثال" }
+  },
+  {
+    "name": "رحلة مركب النموذج",
+    "kind": "operator",
+    "category": "diving",
+    "description": "مثال: مركب بيطلع من المارينا، وفيه Snorkeling في مكانين.",
+    "area": "المارينا",
+    "route": "جزيرة في البحر وبترجع آخر اليوم.",
+    "operator": "مثال: شركة النموذج",
+    "source": "مثال: رد من الشركة",
+    "checkedOn": "2026-12-08",
+    "hotels": { "shams-demo": 3.2 }
+  },
+  {
+    "name": "المفروض المكان البعيد ما يظهرش",
+    "kind": "place",
+    "category": "beach",
+    "description": "مثال لمكان أبعد من المسموح عشان نتأكد إنه مستخبي.",
+    "source": "مثال",
+    "checkedOn": "2026-12-08",
+    "hotels": { "shams-demo": 25.1 }
+  },
+  {
+    "name": "المفروض المكان القديم ما يظهرش",
+    "kind": "place",
+    "category": "beach",
+    "description": "مثال لمكان مراجعته قديمة عشان نتأكد إنه مستخبي.",
+    "source": "مثال",
+    "checkedOn": "2025-01-01",
+    "hotels": { "shams-demo": 1 }
+  }
+]

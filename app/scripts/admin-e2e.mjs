@@ -188,6 +188,37 @@ try {
   await page.getByText('معتمدة').waitFor();
   if ((await photoStore(photoPath)).ok) throw new Error('A visitor can read the photo of a hidden hotel.');
 
+  // A place near it: refused when it is in another city, then saved, pictured, linked and published.
+  const hotelEditor = page.url();
+  await page.goto('http://localhost:4300/admin/#/activities');
+  await page.getByRole('link', { name: 'ضيف مكان' }).click();
+  await title('مكان جديد');
+  await fill('الاسم', 'متحف النموذج');
+  await page.getByLabel('النوع', { exact: true }).selectOption('museum');
+  await page.getByLabel('المدينة', { exact: true }).selectOption('sharm');
+  await fill('مكانه على الخريطة', '29.96, 31.43');
+  await page.getByRole('button', { name: 'احفظه كمسودة' }).click();
+  await page.getByText(/المكان ده بعيد عن شرم الشيخ/).waitFor();
+  await fill('مكانه على الخريطة', '28.0, 34.4');
+  await fill('الوصف', 'وصف تجريبي للمتحف، طويل كفاية عشان يعدي الشرط.');
+  await page.getByLabel('الطريقة', { exact: true }).selectOption('own_visit');
+  await fill('المصدر', 'مثال: زيارة');
+  await fill('راجعته يوم', today);
+  await page.getByRole('button', { name: 'احفظه كمسودة' }).click();
+  await page.getByText('اتحفظ كمسودة.').waitFor();
+  await fill('الصورة فيها إيه؟', 'مدخل متحف النموذج');
+  await page.getByLabel('مين ادّى الإذن؟').selectOption('own_photo');
+  await fill('اسم صاحب الصورة', 'فريق الموقع');
+  await fill('الإذن موجود فين؟', 'مثال: صورتنا');
+  await fill('تاريخ الإذن', today);
+  await page.getByLabel('اختار الصورة').setInputFiles([{ name: 'place.jpg', mimeType: 'image/jpeg', buffer: original }]);
+  await page.getByRole('button', { name: 'شيل الصورة' }).waitFor();
+  await page.getByRole('checkbox', { name: /فندق النموذج/ }).check();
+  await page.getByRole('button', { name: 'أكّده وانشره' }).click();
+  await page.getByText(/وهيظهر في صفحات الفنادق المختارة/).waitFor();
+  await page.goto(hotelEditor);
+  await page.getByRole('checkbox', { name: /متحف النموذج/, checked: true }).waitFor();
+
   // Publish it, build the site from the database, then take it down again.
   const published = () => JSON.parse(readFileSync('src/data/hotels.json', 'utf8')).map((h) => h.slug).join();
   await page.getByLabel(/قريت الوصف/).check();
@@ -207,6 +238,8 @@ try {
   await visitor.getByRole('heading', { name: 'فندق النموذج' }).waitFor();
   if (!(await visitor.getByAltText('بيسين فندق النموذج').first().evaluate((img) => img.decode().then(() => img.naturalWidth > 0)))) throw new Error('The photo is not on the page.');
   await visitor.getByText('مفيش Diving جوه الفندق').waitFor();
+  await visitor.getByText('على بعد 3.1 كم').waitFor();
+  if (!(await visitor.getByAltText('مدخل متحف النموذج').evaluate((img) => img.decode().then(() => img.naturalWidth > 0)))) throw new Error('The picture of the place is not on the page.');
   await visitor.goto('http://localhost:4300/destinations/sharm/');
   await visitor.getByText(/مقدمة تجريبية طويلة/).waitFor();
   await visitor.getByRole('heading', { name: 'فيديو النموذج' }).waitFor();

@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 import type { City } from '@/domain/hotel';
+import { ActivityEditor } from './ActivityEditor';
+import { ActivityList } from './ActivityList';
 import { CityEditor } from './CityEditor';
 import { HotelEditor } from './HotelEditor';
 import { HotelList } from './HotelList';
@@ -28,6 +30,10 @@ export function AdminPages({ role }: { role: Role }) {
   if (route === '#/videos') return <VideoList />;
   if (route === '#/video/new') return <VideoEditor key="new-video" role={role} />;
   if (video) return <VideoEditor key={video} id={video} role={role} />;
+  const activity = /^#\/activity\/([0-9a-f-]{36})$/.exec(route)?.[1];
+  if (route === '#/activities') return <ActivityList />;
+  if (route === '#/activity/new') return <ActivityEditor key="new-activity" role={role} />;
+  if (activity) return <ActivityEditor key={activity} id={activity} role={role} />;
   if (route === '#/new') return <HotelEditor key="new" role={role} />;
   if (id) return <HotelEditor key={id} id={id} role={role} />;
   return <HotelList role={role} />;

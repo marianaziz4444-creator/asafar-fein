@@ -110,6 +110,11 @@ try {
   await page.getByRole('heading', { name: 'الغردقة بالليل' }).waitFor({ state: 'detached' });
   await page.goto(`${SITE}/hotels/shams-demo/`);
   await page.getByRole('heading', { name: 'شوفوا الفندق بالفيديو' }).waitFor();
+  // Nearby places: nearest first, and nothing too far or checked too long ago.
+  const nearby = page.locator('section').filter({ has: page.getByRole('heading', { name: 'تعملوا إيه قريب من الفندق؟' }) });
+  expect((await nearby.getByRole('heading', { level: 3 }).allInnerTexts()).join() === 'رحلة مركب النموذج,متحف النموذج', 'The nearby places are wrong.');
+  await nearby.getByText('نقطة البداية على بعد 3.2 كم').waitFor();
+  await narrow('Nearby places');
   await page.waitForLoadState('networkidle');
   expect(outside.length === 0, 'A video site was called before the press.');
   await page.getByRole('button', { name: /شغّلوا الفيديو/ }).click();
@@ -120,7 +125,7 @@ try {
   const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await plain.goto(`${SITE}/hotels/`);
   expect((await plain.getByRole('article').count()) === 3, 'The list needs scripts.');
-  console.log('OK: search, filters, favourites, comparison and videos work from start to finish.');
+  console.log('OK: search, filters, favourites, comparison, videos and nearby places work from start to finish.');
 } finally {
   await browser.close();
   server.close();

@@ -6,13 +6,15 @@ import { button } from '@/components/button';
 import { HotelDetails } from '@/components/HotelDetails';
 import { normalizeArabic } from '@/domain/arabic';
 import type { City } from '@/domain/hotel';
+import { isInCity } from '@/domain/places';
 import { CITY_NAMES } from '@/lib/text';
 import { Checklist } from './Checklist';
 import { supabase } from './client';
 import { FactFields } from './FactFields';
 import { Field, Section } from './fields';
-import { suggestSlug, toFactRows, toForm, toHotel, toPointRows, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow, type PointRow } from './form';
+import { parseCoordinates, suggestSlug, toFactRows, toForm, toHotel, toPointRows, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow, type PointRow } from './form';
 import { History } from './History';
+import { NearbyPicker } from './NearbyPicker';
 import { Photos } from './Photos';
 import { PointFields } from './PointFields';
 import { explain, notInstalled, notReady, type Role } from './session';
@@ -193,6 +195,8 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
 
   const locked = role === 'editor' && !!loaded.row && !['draft', 'needs_update'].includes(loaded.row.publication);
   const wanted = normalizeArabic(form.name);
+  const spot = parseCoordinates(form.coordinates);
+  const farAway = spot && form.city && !isInCity(spot, form.city) ? CITY_NAMES[form.city] : undefined;
   const twin = wanted && loaded.others.find((h) => normalizeArabic(h.name) === wanted);
 
   return (
@@ -246,7 +250,10 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
               <Field label="المدينة" value={form.city} onChange={(v) => set('city')(v as HotelForm['city'])} error={errors.city} options={Object.entries(CITY_NAMES).map(([value, label]) => ({ value, label }))} />
               <Field label="المنطقة" value={form.area} onChange={set('area')} maxLength={80} suggestions={form.city ? AREAS[form.city] : undefined} />
               <Field label="العنوان" value={form.address} onChange={set('address')} maxLength={300} />
-              <Field label="مكانه على الخريطة" value={form.coordinates} onChange={set('coordinates')} error={errors.coordinates} ltr hint="من خرايط جوجل: دوس كليك يمين على الفندق وانسخ الرقمين." />
+              <div>
+                <Field label="مكانه على الخريطة" value={form.coordinates} onChange={set('coordinates')} error={errors.coordinates} ltr hint={farAway ? undefined : 'من خرايط جوجل: دوس كليك يمين على الفندق وانسخ الرقمين.'} />
+                {farAway && <p role="alert" className="mt-1.5 text-[15px] font-medium text-warning">المكان ده بعيد عن {farAway}، والخريطة هتفتح عليه للزوار. راجع الرقمين.</p>}
+              </div>
               <Field label="لينك موقع الفندق الرسمي" type="url" value={form.officialUrl} onChange={set('officialUrl')} error={errors.officialUrl} ltr maxLength={500} />
               <Field label="عدد النجوم" value={form.stars} onChange={set('stars')} options={STARS} hint="من مصدر رسمي بس، مش من مواقع الحجز." />
               <Field label="مصدر النجوم" value={form.starsSource} onChange={set('starsSource')} error={errors.starsSource} maxLength={200} hint="بيظهر للزوار. مثال: دليل الوزارة، يونيو 2022" />
@@ -287,6 +294,12 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
               <Photos hotel={id} role={role} today={today} photos={photos} />
             ) : (
               <Section title="الصور"><p className="md:col-span-2">احفظ الفندق الأول، وبعدها تقدر ترفع صوره.</p></Section>
+            )}
+
+            {loaded.row && (
+              <Section title="أماكن قريبة منه" intro="المسافة بتتحسب لوحدها من آخر مكان محفوظ. كل اختيار بيتحفظ لوحده.">
+                <NearbyPicker side="hotel" id={loaded.row.id} city={loaded.row.city} latitude={loaded.row.latitude} longitude={loaded.row.longitude} disabled={role !== 'owner'} />
+              </Section>
             )}
 
             <Section title="ملاحظات ليك" intro="ما بتظهرش للزوار.">

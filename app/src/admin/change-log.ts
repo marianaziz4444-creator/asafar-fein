@@ -34,6 +34,7 @@ function describe({ table_name, action, before, after }: LogRow): string[] {
     const point = (after ?? before) as { kind: 'pro' | 'con'; text: string };
     return [`${point.kind === 'pro' ? 'ميزة' : 'عيب'}${after ? '' : ' اتشال'}: ${point.text}`];
   }
+  if (table_name === 'hotel_activities') return [after ? 'مكان قريب اتضاف' : 'مكان قريب اتشال'];
   if (!after) return [];
   if (table_name === 'hotel_facts') {
     const fact = after as unknown as FactRow;

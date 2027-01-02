@@ -104,6 +104,13 @@ Sorting is by closeness to the search, or by name. There is no sorting by rating
 
 There is no page for each video: every video plays in the library and on the page of the hotel or city it shows.
 
+### M6 progress
+
+- [x] Built: places and trips with one rights-recorded picture each, distance worked out from the map, links to hotels from either side, the section on hotel pages, and a warning when a hotel's place on the map is outside its city
+- [ ] Switched on: eleventh migration applied
+- [ ] Hotel positions corrected, because every distance starts from them
+- [ ] A first set of places verified in each city (content)
+
 M6 and M7 come after the core on purpose. Scope is unchanged, but if time runs out they can move without rework. That would be your decision.
 
 ## 3. Launch gates

@@ -37,7 +37,7 @@ select is_empty($$ select table_name, privilege_type from information_schema.rol
 select is(array(select p.proname::text from pg_proc p where pronamespace = 'public'::regnamespace
   and has_function_privilege('anon', p.oid, 'execute')
   and not exists (select from pg_depend d where d.objid = p.oid and d.deptype = 'e') order by 1),
-  array['count_event', 'public_destinations', 'public_hotels', 'public_videos', 'send_report'], 'visitors can call only the public lists, the counter and the report form');
+  array['count_event', 'public_activities', 'public_destinations', 'public_hotels', 'public_videos', 'send_report'], 'visitors can call only the public lists, the counter and the report form');
 
 -- Two-step sign-in and strangers.
 select act.act_as(1, 'aal1');

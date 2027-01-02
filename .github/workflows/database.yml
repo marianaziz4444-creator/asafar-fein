@@ -46,7 +46,7 @@ jobs:
           eval "$(npx --yes "$SUPABASE_CLI" status -o env 2> /dev/null | grep -E '^(API_URL|PUBLISHABLE_KEY|DB_URL)=')"
           export DB_URL SUPABASE_URL="$API_URL" SUPABASE_KEY="$PUBLISHABLE_KEY"
           fingerprint() {
-            for table in destinations hotels hotel_facts hotel_points hotel_photos videos change_log; do
+            for table in destinations hotels hotel_facts hotel_points hotel_photos videos activities hotel_activities change_log; do
               psql "$DB_URL" -X -Atc "select '$table ' || count(*) || ' ' || coalesce(md5(string_agg(t::text, '|' order by t::text)), '') from public.$table t"
             done
           }
@@ -54,6 +54,7 @@ jobs:
           psql "$DB_URL" -X -q -c "update public.hotels set publication = 'published' where slug = 'demo-hotel'"
           bash scripts/backup.sh /tmp/copy
           file /tmp/copy/photos/*/* | grep -q 'Web/P image'
+          file /tmp/copy/activity-photos/*/* | grep -q 'Web/P image'
           fingerprint > /tmp/before
           npx --yes "$SUPABASE_CLI" db reset > /dev/null
           bash scripts/restore.sh /tmp/copy

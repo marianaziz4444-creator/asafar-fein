@@ -19,7 +19,7 @@ async function ask(name) {
     signal: AbortSignal.timeout(15000),
   });
   // The site can be newer than the database for a while, until its update is applied.
-  if (response.status === 404 && name === 'public_videos') return [];
+  if (response.status === 404 && ['public_videos', 'public_activities'].includes(name)) return [];
   if (!response.ok) throw new Error(`The database answered ${response.status}.`);
   return response.json();
 }
@@ -36,8 +36,8 @@ async function askPatiently(name) {
   return ask(name);
 }
 
-async function savePhoto({ path, alt, credit }, cover) {
-  const response = await fetch(`${url}/storage/v1/object/authenticated/hotel-photos/${path}`, {
+async function savePhoto({ path, alt, credit }, cover, store = 'hotel-photos') {
+  const response = await fetch(`${url}/storage/v1/object/authenticated/${store}/${path}`, {
     headers: { apikey: key },
     signal: AbortSignal.timeout(30000),
   });
@@ -53,11 +53,11 @@ async function savePhoto({ path, alt, credit }, cover) {
 }
 
 /** A missing photo must not stop a build, because that build may be taking a hotel down. */
-async function savePhotos(photos) {
+async function savePhotos(photos, store) {
   const saved = [];
   for (const photo of photos) {
     try {
-      saved.push(await savePhoto(photo, saved.length === 0).catch(() => savePhoto(photo, saved.length === 0)));
+      saved.push(await savePhoto(photo, !store && saved.length === 0, store).catch(() => savePhoto(photo, !store && saved.length === 0, store)));
     } catch (error) {
       console.warn(`Photo ${photo.path} was left out: ${error.message}`);
     }
@@ -94,14 +94,17 @@ const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatientl
 if (!Array.isArray(hotels)) throw new Error('The database did not answer with a list.');
 const destinations = file ? JSON.parse(readFileSync('tests/demo-destinations.json', 'utf8')) : await askPatiently('public_destinations');
 const videos = file ? JSON.parse(readFileSync('tests/demo-videos.json', 'utf8')) : await askPatiently('public_videos');
+const activities = file ? JSON.parse(readFileSync('tests/demo-activities.json', 'utf8')) : await askPatiently('public_activities');
 for (const folder of ['public/photos', 'public/posters']) rmSync(folder, { recursive: true, force: true });
 if (!file) {
   for (const folder of ['public/photos', 'public/posters']) mkdirSync(folder, { recursive: true });
   for (const video of videos) video.poster = await savePoster(video.url);
+  for (const place of activities) if (place.photo) [place.photo] = await savePhotos([place.photo], 'activity-photos');
   for (const hotel of hotels) if (hotel.photos) hotel.photos = await savePhotos(hotel.photos);
 }
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/hotels.json', JSON.stringify(hotels, null, 2));
+writeFileSync('src/data/activities.json', JSON.stringify(activities, null, 2));
 writeFileSync('src/data/destinations.json', JSON.stringify(destinations, null, 2));
 writeFileSync('src/data/videos.json', JSON.stringify(videos, null, 2));
 console.log(`${hotels.length} hotels from ${file ?? 'the database'}.`);

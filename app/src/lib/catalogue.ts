@@ -1,9 +1,11 @@
+import activities from '@/data/activities.json';
 import cities from '@/data/destinations.json';
 import records from '@/data/hotels.json';
 import clips from '@/data/videos.json';
 import type { City, Hotel } from '@/domain/hotel';
 import { parseVideoUrl, type PublicVideo } from '@/domain/video';
-import { isPublic } from '@/domain/visibility';
+import { RADIUS_KM, type Activity } from '@/domain/places';
+import { isPublic, oldestAccepted } from '@/domain/visibility';
 
 /**
  * The only way pages may read hotels, which scripts/fetch-hotels.mjs brings from the
@@ -44,6 +46,19 @@ export function publicVideos(): PublicVideo[] {
     if (!link || (slug && !hotel)) return [];
     return [{ ...rest, link, hotel: hotel && { slug: hotel.slug, name: hotel.name, photo: hotel.photos?.[0]?.small } }];
   });
+}
+
+/** What can be done near a public hotel, nearest first. */
+export function placesNear(slug: string): { place: Activity; km: number }[] {
+  const date = today();
+  if (!publicHotel(slug)) return [];
+  return (activities as unknown as (Activity & { hotels: Record<string, number> })[])
+    .flatMap(({ hotels, ...place }) => {
+      const km = hotels[slug];
+      const fresh = place.checkedOn <= date && place.checkedOn >= oldestAccepted(date);
+      return km === undefined || km > RADIUS_KM || !fresh ? [] : [{ place, km }];
+    })
+    .sort((a, b) => a.km - b.km);
 }
 
 export interface CityIntro {
