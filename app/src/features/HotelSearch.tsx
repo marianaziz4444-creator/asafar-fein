@@ -2,13 +2,15 @@
 
 import { SlidersHorizontal, X } from 'lucide-react';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { button } from '@/components/button';
 import type { CardHotel } from '@/components/HotelCard';
 import { HotelGrid } from '@/components/HotelGrid';
 import type { Hotel } from '@/domain/hotel';
 import { choices, FACILITY_GROUPS, MEALS, NO_FILTERS, readFilters, searchHotels, without, writeFilters, type Choice, type Filters, type Meal } from '@/domain/search';
+import { newFilters, searchedText } from '@/domain/visits';
 import { CITY_NAMES, countHotels, countStars, FACT_LABELS, Term } from '@/lib/text';
+import { count } from './count';
 import { setAddress, useAddress, WatchLinks } from './address';
 
 export type SearchHotel = CardHotel & Pick<Hotel, 'city' | 'otherNames'>;
@@ -59,9 +61,26 @@ export function HotelSearch({ hotels }: { hotels: SearchHotel[] }) {
   const [open, setOpen] = useState(false);
   const { hotels: found, unknown } = useMemo(() => searchHotels(hotels, filters), [hotels, filters]);
   const chosen = choices(filters);
+  const q = filters.q.trim();
+
+  // Counts a search once the person stops typing, and what they did not find.
+  useEffect(() => {
+    if (!q) return;
+    const timer = setTimeout(() => {
+      count('search');
+      const text = searchedText(q);
+      const { hotels: match, unknown: maybe } = searchHotels(hotels, { ...NO_FILTERS, q });
+      if (text && match.length + maybe.length === 0) count('search_empty', text);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [q, hotels]);
+
   const ticked = chosen.filter(({ group }) => group !== 'q').length;
 
-  const apply = (next: Filters, how: 'push' | 'replace' = 'push') => setAddress(writeFilters(next), how);
+  function apply(next: Filters, how: 'push' | 'replace' = 'push') {
+    for (const name of newFilters(filters, next)) count('filter', name);
+    setAddress(writeFilters(next), how);
+  }
   const set = <K extends keyof Filters>(key: K) => (value: Filters[K]) => apply({ ...filters, [key]: value });
 
   return (

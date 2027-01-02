@@ -42,6 +42,8 @@ export interface Photo {
   small: string;
   alt: string;
   credit?: string;
+  /** The cover only: 1200x630, for links shared on Facebook and WhatsApp. */
+  share?: string;
 }
 
 export interface Hotel {

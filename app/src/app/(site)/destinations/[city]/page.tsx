@@ -7,10 +7,12 @@ import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
+import { StructuredData } from '@/components/StructuredData';
 import { VideoGrid } from '@/components/VideoGrid';
 import { cityIntro, publicHotels, publicVideos } from '@/lib/catalogue';
-import { CITIES } from '@/lib/cities';
+import { CITIES, cityPath } from '@/lib/cities';
 import { countHotels } from '@/lib/text';
+import { breadcrumbs, pageMetadata } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ city: string }>;
@@ -28,7 +30,7 @@ const find = async (params: Props['params']) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await find(params);
   return city
-    ? { title: `فنادق ${city.name}`, description: `فنادق ${city.name} اللي راجعنا ترخيصها، وكل معلومة بمصدرها وتاريخها.` }
+    ? pageMetadata({ title: `فنادق ${city.name}`, description: `فنادق ${city.name} اللي راجعنا ترخيصها، وكل معلومة بمصدرها وتاريخها.`, path: cityPath(city.city) })
     : {};
 }
 
@@ -41,6 +43,7 @@ export default async function CityPage({ params }: Props) {
 
   return (
     <>
+      <StructuredData data={breadcrumbs([{ name: 'الرئيسية', path: '/' }, { name: `فنادق ${city.name}`, path: cityPath(city.city) }])} />
       <div className="relative h-90 overflow-hidden bg-ink md:h-105">
         <Image src={city.image} alt="" fill priority className="object-cover" />
         <div className="absolute inset-0 bg-linear-to-b from-ink/60 via-ink/25 to-ink/65" />

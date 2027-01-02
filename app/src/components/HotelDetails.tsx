@@ -1,7 +1,8 @@
-import { Baby, ExternalLink, Map, MapPin, ShieldCheck, Star, Utensils, Waves, WavesLadder } from 'lucide-react';
+import { Baby, Map, MapPin, ShieldCheck, Star, Utensils, Waves, WavesLadder } from 'lucide-react';
 import Link from 'next/link';
 import { FACT_KEYS, type FactKey, type Hotel } from '@/domain/hotel';
 import { sourceNotes } from '@/domain/sources';
+import { OfficialLink } from '@/features/OfficialLink';
 import { cityPath } from '@/lib/cities';
 import { CITY_NAMES, countStars, FACT_LABELS, formatDate, Term } from '@/lib/text';
 import { button } from './button';
@@ -62,10 +63,7 @@ export function HotelDetails({ hotel, actions, videos }: { hotel: Hotel; actions
             ))}
           </dl>
           {hotel.officialUrl ? (
-            <a href={hotel.officialUrl} className={button.primary} rel="noopener">
-              <ExternalLink aria-hidden size={20} />
-              افتحوا موقع الفندق
-            </a>
+            <OfficialLink href={hotel.officialUrl} slug={hotel.slug} />
           ) : (
             <p className="text-muted">لسه ما عندناش لينك موقع الفندق الرسمي.</p>
           )}

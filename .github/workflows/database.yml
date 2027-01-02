@@ -37,7 +37,7 @@ jobs:
           cd app
           npm ci --silent
           npm install --silent --no-save playwright-core@1.60.0
-          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_KEY="$PUBLISHABLE_KEY" NEXT_PUBLIC_COUNT_HERE=1
           npm run build > /dev/null
           node scripts/admin-e2e.mjs
       - name: Back up, empty the database, restore and compare

@@ -70,6 +70,7 @@ P-04 approves the test order, not a host. If neither host passes, the decision r
 | T-11 | Search, filters and comparison run in the browser on the list already in the page, with no search service | Free, fast for tens of hotels, and never shows a hidden hotel. Revisit above a few hundred hotels | M4 |
 | T-12 | Favourites and comparison choices stay in the visitor's browser and are never sent | No accounts, no personal data | M4 |
 | T-13 | A video names one hotel or one city. A hotel's video is hidden whenever the hotel is. Someone else's video needs a credit and a recorded permission before it can be published | FR-009 and the rights rules, kept by the database | M5 |
+| T-14 | Visits are counted in our own database as daily totals, with no cookie, address, device or identifier. Searches without results are kept as text for 90 days, unless they could be a phone number or an e-mail. Weekly backups leave the counts out | Covers the events in FR-017 at no cost and keeps P-13. It counts visits, not people, and someone determined could inflate the totals, so no decision should rest on them alone | M5 |
 
 ## 3. Open questions
 

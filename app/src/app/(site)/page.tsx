@@ -6,9 +6,18 @@ import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
+import { StructuredData } from '@/components/StructuredData';
 import { VideoGrid } from '@/components/VideoGrid';
 import { publicHotels, publicVideos } from '@/lib/catalogue';
 import { CITIES } from '@/lib/cities';
+import { pageMetadata, WEBSITE } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'أسافر فين؟ قارنوا فنادق الغردقة وشرم الشيخ',
+  description: 'قارنوا فنادق الغردقة وشرم الشيخ قبل ما تحجزوا، بمعلومات ليها مصدر وتاريخ.',
+  path: '/',
+  whole: true,
+});
 
 const TILES = [
   { image: 'tile-licensed', title: 'فنادق مترخّصة', text: 'بنراجع الترخيص قبل ما ننزّل أي فندق.' },
@@ -21,6 +30,7 @@ export default function HomePage() {
   const videos = publicVideos().slice(0, 4);
   return (
     <>
+      <StructuredData data={WEBSITE} />
       <div className="relative h-[520px] overflow-hidden bg-ink md:h-[560px]">
         <picture>
           <source media="(max-width: 767px)" srcSet="/images/home-hero-mobile.webp" />

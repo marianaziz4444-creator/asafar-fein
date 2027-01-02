@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { HotelCompare } from '@/features/HotelCompare';
 import { listedHotels } from '@/lib/catalogue';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'المقارنة' };
+export const metadata = pageMetadata({
+  title: 'المقارنة',
+  description: 'حطوا لحد 3 فنادق جنب بعض، وشوفوا الفروق.',
+  path: '/compare/',
+  personal: true,
+});
 
 export default function ComparePage() {
   return (

@@ -41,6 +41,25 @@ for (const [file, text] of pages.filter(([f]) => f.endsWith('.html'))) {
   }
 }
 
+// Every page needs its own title, description and fixed address; the sitemap may list only pages that exist and may be found.
+const read = (text, pattern) => pattern.exec(text)?.[1] ?? '';
+const titles = new Map();
+const hidden = new Set();
+for (const [file, text] of pages.filter(([f]) => f.endsWith('index.html') && !/(admin|404|_not-found|hotels\/none)\/index/.test(f))) {
+  const [title, description, address] = [/<title>([^<]*)</, /<meta name="description" content="([^"]*)"/, /<link rel="canonical" href="([^"]*)"/].map((p) => read(text, p));
+  if (!title || !description || !text.includes('property="og:image"')) problems.push(`${file}: title, description or sharing picture is missing`);
+  if (titles.has(title)) problems.push(`${file}: same title as ${titles.get(title)}`);
+  titles.set(title, file);
+  const path = `/${relative(root, file).replace(/index\.html$/, '')}`;
+  if (!address.endsWith(path) || new URL(address).pathname !== path) problems.push(`${file}: canonical is ${address}`);
+  if (/(favourites|compare)\/index/.test(file)) hidden.add(path);
+  const picture = new URL(read(text, /property="og:image" content="([^"]*)"/) || 'x:').pathname;
+  if (!paths.includes(picture.slice(1))) problems.push(`${file}: no sharing picture ${picture}`);
+}
+const listed = [...readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)</g)].map(([, loc]) => new URL(loc).pathname);
+for (const path of listed) if (!paths.includes(`${path}index.html`.slice(1)) || hidden.has(path)) problems.push(`sitemap lists ${path}`);
+for (const hotel of live) if (!listed.includes(`/hotels/${hotel.slug}/`)) problems.push(`sitemap misses ${hotel.slug}`);
+
 if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);

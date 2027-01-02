@@ -95,7 +95,8 @@ Sorting is by closeness to the search, or by name. There is no sorting by rating
 
 - [x] Part 1 built: video library, videos on the home, city and hotel pages, and a video screen in the admin (one new table). `/video-test/` removed
 - [x] Part 1 switched on: eighth migration applied and first video published by the owner on 2 January 2027. It was on the live site about two minutes after the press
-- [ ] Part 2: page titles and descriptions, canonical links, sitemap and structured data; cookieless analytics and events
+- [x] Part 2 built: titles, descriptions, canonical links, sharing pictures, sitemap, structured data and a tab icon; the build fails if a page misses one. Daily counters and a numbers screen in the admin (one new table)
+- [ ] Part 2 switched on: ninth migration applied. Search engines stay out until `LAUNCHED` in `app/src/lib/site.ts` is turned on at launch
 - [ ] Part 3: report form, switched off until Q-04 is answered; drafts of the legal pages
 - [ ] 16 hotels verified (content)
 

@@ -1,10 +1,14 @@
-import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { HotelsPending } from '@/components/HotelsPending';
 import { HotelSearch } from '@/features/HotelSearch';
 import { listedHotels } from '@/lib/catalogue';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'فنادق الغردقة وشرم الشيخ' };
+export const metadata = pageMetadata({
+  title: 'فنادق الغردقة وشرم الشيخ',
+  description: 'دوّروا على فنادق الغردقة وشرم الشيخ بالشط والأكل والخدمات، وكل معلومة بمصدرها وتاريخها.',
+  path: '/hotels/',
+});
 
 export default function HotelsPage() {
   const hotels = listedHotels();

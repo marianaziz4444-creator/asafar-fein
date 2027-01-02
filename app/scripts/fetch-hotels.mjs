@@ -36,7 +36,7 @@ async function askPatiently(name) {
   return ask(name);
 }
 
-async function savePhoto({ path, alt, credit }) {
+async function savePhoto({ path, alt, credit }, cover) {
   const response = await fetch(`${url}/storage/v1/object/authenticated/hotel-photos/${path}`, {
     headers: { apikey: key },
     signal: AbortSignal.timeout(30000),
@@ -47,7 +47,9 @@ async function savePhoto({ path, alt, credit }) {
   const [src, small] = [`/photos/${name}.webp`, `/photos/${name}-800.webp`];
   await original.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`public${src}`);
   await original.clone().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 74 }).toFile(`public${small}`);
-  return { src, small, alt, credit };
+  const share = cover ? `/photos/${name}-share.jpg` : undefined;
+  if (share) await original.clone().resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(`public${share}`);
+  return { src, small, share, alt, credit };
 }
 
 /** A missing photo must not stop a build, because that build may be taking a hotel down. */
@@ -55,7 +57,7 @@ async function savePhotos(photos) {
   const saved = [];
   for (const photo of photos) {
     try {
-      saved.push(await savePhoto(photo).catch(() => savePhoto(photo)));
+      saved.push(await savePhoto(photo, saved.length === 0).catch(() => savePhoto(photo, saved.length === 0)));
     } catch (error) {
       console.warn(`Photo ${photo.path} was left out: ${error.message}`);
     }

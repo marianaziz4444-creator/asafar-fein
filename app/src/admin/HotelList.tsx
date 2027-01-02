@@ -47,6 +47,7 @@ export function HotelList({ role }: { role: Role }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl">الفنادق</h1>
         <div className="flex flex-wrap gap-3">
+          <a href="#/numbers" className={button.outline}>الأرقام</a>
           <a href="#/videos" className={button.outline}>الفيديوهات</a>
           <a href="#/new" className={button.primary}>
             <Plus aria-hidden size={20} />

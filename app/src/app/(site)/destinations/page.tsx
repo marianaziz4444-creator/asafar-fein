@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
 import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { CITIES } from '@/lib/cities';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'المدن',
   description: 'اختاروا بين الغردقة وشرم الشيخ، وشوفوا الفنادق اللي راجعناها في كل مدينة.',
-};
+  path: '/destinations/',
+});
 
 export default function DestinationsPage() {
   return (

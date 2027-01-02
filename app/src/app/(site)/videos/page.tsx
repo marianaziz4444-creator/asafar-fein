@@ -1,15 +1,16 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import { button } from '@/components/button';
 import { Header } from '@/components/Header';
 import { VideoLibrary } from '@/features/VideoLibrary';
 import { publicVideos } from '@/lib/catalogue';
 import { CHANNELS } from '@/lib/channels';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'فيديوهات',
   description: 'فيديوهات من فنادق الغردقة وشرم الشيخ، عشان تشوفوا المكان قبل ما تختاروا.',
-};
+  path: '/videos/',
+});
 
 export default function VideosPage() {
   const videos = publicVideos();

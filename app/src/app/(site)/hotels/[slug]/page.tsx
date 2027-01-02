@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { HotelDetails } from '@/components/HotelDetails';
 import { HotelGrid } from '@/components/HotelGrid';
+import { StructuredData } from '@/components/StructuredData';
 import { VideoGrid } from '@/components/VideoGrid';
 import { CompareButton, FavouriteButton } from '@/features/buttons';
 import { publicHotel, publicHotels, publicVideos } from '@/lib/catalogue';
+import { cityPath } from '@/lib/cities';
+import { breadcrumbs, hotelData, pageMetadata, shorten } from '@/lib/seo';
 import { CITY_NAMES } from '@/lib/text';
 
 interface Props {
@@ -23,7 +26,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hotel = publicHotel((await params).slug);
-  return hotel ? { title: hotel.name, description: hotel.summary } : {};
+  return hotel
+    ? pageMetadata({
+        title: `${hotel.name}، ${CITY_NAMES[hotel.city]}`,
+        description: shorten(hotel.summary),
+        path: `/hotels/${hotel.slug}/`,
+        image: hotel.photos?.[0]?.share,
+      })
+    : {};
 }
 
 export default async function HotelPage({ params }: Props) {
@@ -35,6 +45,14 @@ export default async function HotelPage({ params }: Props) {
 
   return (
     <>
+      <StructuredData data={hotelData(hotel)} />
+      <StructuredData
+        data={breadcrumbs([
+          { name: 'الرئيسية', path: '/' },
+          { name: `فنادق ${CITY_NAMES[hotel.city]}`, path: cityPath(hotel.city) },
+          { name: hotel.name, path: `/hotels/${hotel.slug}/` },
+        ])}
+      />
       <Header />
       <main id="main" className="md:wrap">
         <HotelDetails

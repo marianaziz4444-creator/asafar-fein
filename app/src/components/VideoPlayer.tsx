@@ -3,6 +3,7 @@
 import { ExternalLink, Play } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { playerUrl, type VideoLink } from '@/domain/video';
+import { count } from '@/features/count';
 
 const NAMES = { youtube: 'يوتيوب', facebook: 'فيسبوك' };
 
@@ -40,7 +41,10 @@ export function VideoPlayer({ video, title, poster, photo }: Props) {
         ) : (
           <button
             type="button"
-            onClick={() => setSrc(playerUrl(video, Math.min(box.current?.clientWidth ?? 328, video.vertical ? 360 : Infinity)))}
+            onClick={() => {
+              count('video', video.url);
+              setSrc(playerUrl(video, Math.min(box.current?.clientWidth ?? 328, video.vertical ? 360 : Infinity)));
+            }}
             className={`${picture ? 'on-photo text-white' : ''} absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 p-4 text-center outline-offset-[-6px]`}
           >
             {picture && (

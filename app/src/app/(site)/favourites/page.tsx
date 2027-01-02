@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { FavouriteHotels } from '@/features/FavouriteHotels';
 import { listedHotels } from '@/lib/catalogue';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'المفضلة' };
+export const metadata = pageMetadata({
+  title: 'المفضلة',
+  description: 'الفنادق اللي حفظتوها على الجهاز ده.',
+  path: '/favourites/',
+  personal: true,
+});
 
 export default function FavouritesPage() {
   return (

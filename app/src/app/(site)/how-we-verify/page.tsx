@@ -1,16 +1,17 @@
 import { Camera, FileCheck, ListChecks, MessageSquareText } from 'lucide-react';
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { button } from '@/components/button';
 import { FactValue } from '@/components/FactValue';
 import { Header } from '@/components/Header';
 import type { FactState } from '@/domain/hotel';
 import { CONFIRMATION_MONTHS } from '@/domain/visibility';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'بنتأكد إزاي؟',
   description: 'بنراجع إيه قبل ما ننزّل أي فندق، وإيه اللي ما بنضمنوش، ومعنى كل علامة في الموقع.',
-};
+  path: '/how-we-verify/',
+});
 
 const CHECKS = [
   { Icon: FileCheck, title: 'الفندق متسجل رسمي', text: 'بندوّر عليه في دليل وزارة السياحة والآثار، أو بنشوف ترخيصه، أو بناخد تأكيد من الوزارة.' },

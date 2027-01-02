@@ -12,6 +12,7 @@ import { comparePath, factsDiffer, MAX_COMPARED, readCompared, valuesDiffer } fr
 import { FACT_KEYS, type Hotel } from '@/domain/hotel';
 import { CITY_NAMES, countStars, FACT_LABELS, Term } from '@/lib/text';
 import { setAddress, useAddress, WatchLinks } from './address';
+import { count } from './count';
 import { useCompared } from './lists';
 
 export type ComparedHotel = CardHotel & Pick<Hotel, 'city'>;
@@ -70,6 +71,11 @@ export function HotelCompare({ hotels }: { hotels: ComparedHotel[] }) {
   useEffect(() => {
     if (fromLink === null && saved) setAddress(`?hotels=${saved}`, 'replace');
   }, [fromLink, saved]);
+
+  const comparing = shown.length > 1;
+  useEffect(() => {
+    if (comparing) count('compare');
+  }, [comparing]);
 
   function remove(slug: string) {
     const left = shown.filter((hotel) => hotel.slug !== slug);

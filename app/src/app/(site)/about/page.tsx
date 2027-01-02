@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { button } from '@/components/button';
 import { Header } from '@/components/Header';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'عن الموقع',
   description: 'أسافر فين؟ بيساعدكم تقارنوا فنادق الغردقة وشرم الشيخ بمعلومات ليها مصدر وتاريخ.',
-};
+  path: '/about/',
+});
 
 const POINTS = [
   { title: 'بنعمل إيه؟', text: 'بنجمع معلومات فنادق الغردقة وشرم الشيخ، ونكتب جنب كل معلومة جبناها منين وإمتى، عشان تختاروا وإنتم مطمنين.' },

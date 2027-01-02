@@ -211,6 +211,14 @@ try {
   await visitor.getByText(/مقدمة تجريبية طويلة/).waitFor();
   await visitor.getByRole('heading', { name: 'فيديو النموذج' }).waitFor();
 
+  // The visits above were counted, and the admin shows them by name.
+  await visitor.waitForLoadState('networkidle');
+  const numbers = await page.context().newPage();
+  await numbers.goto('http://localhost:4300/admin/#/numbers');
+  await numbers.locator('section').filter({ hasText: 'أكتر فنادق اتفتحت' }).getByText('فندق النموذج').waitFor();
+  await numbers.locator('section').filter({ hasText: 'جم منين؟' }).getByText('كتبوا اللينك أو فتحوه من برنامج').waitFor();
+  await numbers.close();
+
   await fill('وصف الفندق', 'قصير');
   await page.getByRole('button', { name: 'احفظ' }).click();
   await page.getByText(/هينقّصه شرط/).waitFor();
