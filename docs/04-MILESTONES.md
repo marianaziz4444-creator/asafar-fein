@@ -76,7 +76,7 @@ The home search bar arrives with filters in M4. Until then the home page offers 
 - [x] Part 1 built: a page for each city, "how we check", about, links in the header and footer. Hotel page completed: address and map link, which source covers which fact, other hotels in the same city, and a note when there is no official link
 - [x] Part 2 built: city introductions with sources, and pros and cons (P-12), both edited in the admin (two new tables)
 - [x] Part 2 switched on: sixth migration applied on 2 January 2027
-- [ ] Both city introductions written by the owner
+- [ ] Both city introductions published by the owner (2 January 2027); their sources need correcting
 - [ ] Checked on real phones, with and without photos
 - [ ] 8 hotels verified (content)
 
@@ -86,7 +86,7 @@ The home search bar arrives with filters in M4. Until then the home page offers 
 - [x] Only confirmed answers match a filter. Hotels whose answer is not known are listed apart, never counted as "no"
 - [x] Comparison of up to 3 hotels with a link to share; favourites kept in the browser only
 - [x] A browser test walks the whole visitor journey on every change to `main` (`app/scripts/visitor-e2e.mjs`)
-- [ ] Seventh migration applied, so search also finds other Arabic and English names
+- [x] Seventh migration applied on 2 January 2027: search also finds other Arabic and English names
 - [ ] 12 hotels verified (content)
 
 Sorting is by closeness to the search, or by name. There is no sorting by rating or price, because neither is recorded.
