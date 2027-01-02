@@ -65,7 +65,8 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 - [x] Part 3 built: send for review, publish, suspend and archive from the admin; the site is built from the database; history of changes. The example hotels are gone from the public site
 - [ ] Part 3 switched on: migrations applied and Cloudflare deploy hook added (done); one publish and one suspend timed on the live site
 - [x] Part 4 built: photos with recorded permission and owner approval; backup and restore scripts, proven on every change by emptying a throwaway database and restoring it
-- [ ] Part 4 switched on: fifth migration applied; weekly backup running from a private repository; first real copy checked
+- [x] Part 4 database and backups switched on: fifth migration applied; first weekly copy taken on 2 January 2027 and its contents checked (private repository `asafar-fein-backups`)
+- [ ] Part 4 live on the site: waiting for a new Cloudflare build
 - [ ] The 3 verified hotels entered
 
 The home search bar arrives with filters in M4. Until then the home page offers a choice of city.
