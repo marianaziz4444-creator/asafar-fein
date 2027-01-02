@@ -82,6 +82,21 @@ try {
   await page.getByRole('button', { name: 'وصّل الموقع' }).click();
   await page.getByText(/Cloudflare رفض آخر تحديث/).waitFor();
 
+  // A city's introduction stays hidden until it has a dated source.
+  await page.getByRole('link', { name: 'مقدمة صفحة شرم الشيخ' }).click();
+  await title('مقدمة صفحة شرم الشيخ');
+  await fill('المقدمة', 'مقدمة تجريبية طويلة كفاية عشان تعدي شرط الأربعين حرف.');
+  await page.getByRole('button', { name: 'انشر المقدمة' }).click();
+  await page.getByText(/عشان تنزل/).waitFor();
+  await page.getByRole('button', { name: 'احفظها كمسودة' }).click();
+  await page.getByText('اتحفظت كمسودة.').waitFor();
+  await fill('المصدر', 'مثال: زيارة');
+  await fill('تاريخ المراجعة', today);
+  await page.getByRole('button', { name: 'انشر المقدمة' }).click();
+  await page.getByText('ظاهرة على الموقع دلوقتي.').waitFor();
+  await page.getByRole('link', { name: 'كل الفنادق' }).click();
+  await title('الفنادق');
+
   await page.getByRole('link', { name: 'ضيف فندق' }).click();
   await title('فندق جديد');
   await page.getByRole('button', { name: 'احفظ' }).click();
@@ -114,6 +129,13 @@ try {
   await fill('مصدر واحد لكذا معلومة', 'مثال: رد من الفندق');
   await fill('تاريخ المصدر ده', today);
   await page.getByRole('button', { name: /حطه في المعلومات/ }).click();
+  // A con needs something behind it, and then appears on the page with it.
+  await page.getByRole('button', { name: 'ضيف عيب' }).click();
+  await fill('الملاحظة', 'مفيش Diving جوه الفندق');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await page.getByText('اختار الملاحظة دي مبنية على إيه.').waitFor();
+  await page.waitForFunction(() => document.activeElement?.closest('fieldset[id^=point-]'));
+  await page.getByLabel('مبنية على إيه؟').selectOption('diving');
   await save();
   await page.getByLabel(/قارنت الاسم والمكان/).check();
   await page.getByRole('button', { name: 'أكّد الفندق' }).click();
@@ -164,6 +186,9 @@ try {
   await visitor.goto('http://localhost:4300/hotels/demo-hotel/');
   await visitor.getByRole('heading', { name: 'فندق النموذج' }).waitFor();
   if (!(await visitor.getByAltText('بيسين فندق النموذج').first().evaluate((img) => img.decode().then(() => img.naturalWidth > 0)))) throw new Error('The photo is not on the page.');
+  await visitor.getByText('مفيش Diving جوه الفندق').waitFor();
+  await visitor.goto('http://localhost:4300/destinations/sharm/');
+  await visitor.getByText(/مقدمة تجريبية طويلة/).waitFor();
 
   await fill('وصف الفندق', 'قصير');
   await page.getByRole('button', { name: 'احفظ' }).click();

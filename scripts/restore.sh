@@ -10,5 +10,10 @@ pg() { docker run --rm -i --network host -e DB_URL postgres:17 psql "$DB_URL" -X
 
 [ "$(pg -c 'select count(*) from public.hotels')" = 0 ] || { echo "This database already has hotels. Nothing was changed." >&2; exit 1; }
 # "replica" keeps the triggers quiet, so history and dates come back exactly as they were.
-{ echo "set session_replication_role = replica;"; cat "$in/data.sql"; } | pg --single-transaction > /dev/null
+{
+  echo "set session_replication_role = replica;"
+  # The migrations already added both cities; the copy brings them back with their text.
+  ! grep -q '^COPY public.destinations ' "$in/data.sql" || echo "delete from public.destinations where true;"
+  cat "$in/data.sql"
+} | pg --single-transaction > /dev/null
 echo "OK: $(pg -c 'select count(*) from public.hotels') hotels restored."

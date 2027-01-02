@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the catalogue (hotels, facts, photo records, history) and the public photos into a folder.
+# Copies the catalogue (cities, hotels, facts, pros and cons, photo records, history) and the public photos into a folder.
 # Usage: backup.sh <folder>, with the database address in DB_URL and the site key in
 # SUPABASE_URL and SUPABASE_KEY. Left out on purpose: accounts, and the secret site link.
 # restore.sh puts the copy back; database.yml proves that on every change.
@@ -10,7 +10,7 @@ mkdir -p "$out/photos"
 pg() { docker run --rm -i --network host -e DB_URL postgres:17 sh -c "$1"; }
 
 pg 'pg_dump "$DB_URL" --data-only --no-owner --no-privileges \
-  -t public.hotels -t public.hotel_facts -t public.hotel_photos -t public.change_log' > "$out/data.sql.new"
+  -t public.destinations -t public.hotels -t public.hotel_facts -t public.hotel_points -t public.hotel_photos -t public.change_log' > "$out/data.sql.new"
 grep -q '^-- PostgreSQL database dump complete' "$out/data.sql.new" || { echo "The copy is incomplete." >&2; exit 1; }
 # These two lines change on every run and would make each copy look different.
 sed -i '/^\\\(un\)\?restrict /d' "$out/data.sql.new"

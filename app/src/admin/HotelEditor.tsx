@@ -11,10 +11,11 @@ import { Checklist } from './Checklist';
 import { supabase } from './client';
 import { FactFields } from './FactFields';
 import { Field, Section } from './fields';
-import { suggestSlug, toFactRows, toForm, toHotel, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow } from './form';
+import { suggestSlug, toFactRows, toForm, toHotel, toPointRows, toRow, validate, type Errors, type FactRow, type HotelForm, type HotelRow, type PointRow } from './form';
 import { History } from './History';
 import { Photos } from './Photos';
-import { explain, notReady, type Role } from './session';
+import { PointFields } from './PointFields';
+import { explain, notInstalled, notReady, type Role } from './session';
 import { usePhotos } from './use-photos';
 
 const AREAS: Record<City, string[]> = {
@@ -43,21 +44,35 @@ interface Loaded {
   row?: HotelRow;
   problems: string[];
   others: { id: string; name: string; slug: string }[];
+  /** False until the database update that adds pros and cons is applied. */
+  hasPoints: boolean;
 }
 
-async function load(id?: string): Promise<Loaded & { facts: FactRow[] }> {
+interface Parts {
+  facts: FactRow[];
+  points: PointRow[];
+}
+
+/** Asks for no rows, only whether the table is there. */
+const NOBODY = '00000000-0000-0000-0000-000000000000';
+
+async function load(id?: string): Promise<Loaded & Parts> {
   const db = supabase()!;
-  const [others, hotel, facts, problems] = await Promise.all([
+  const [others, points, hotel, facts, problems] = await Promise.all([
     db.from('hotels').select('id, name, slug'),
+    db.from('hotel_points').select('kind, text, fact_key, visited_on').eq('hotel_id', id ?? NOBODY).order('position'),
     id ? db.from('hotels').select('*').eq('id', id).maybeSingle<HotelRow>() : undefined,
     id ? db.from('hotel_facts').select('key, state, detail, source, checked_on').eq('hotel_id', id) : undefined,
     id ? db.rpc('hotel_publish_problems', { p_hotel: id }) : undefined,
   ]);
-  const error = others.error ?? hotel?.error ?? facts?.error ?? problems?.error;
+  const hasPoints = !notInstalled(points.error);
+  const error = others.error ?? (hasPoints ? points.error : null) ?? hotel?.error ?? facts?.error ?? problems?.error;
   if (error) throw error;
   return {
     row: hotel?.data ?? undefined,
     facts: (facts?.data ?? []) as FactRow[],
+    points: (points.data ?? []) as PointRow[],
+    hasPoints,
     problems: (problems?.data ?? []) as string[],
     others: (others.data ?? []).filter((h) => h.id !== id),
   };
@@ -75,8 +90,8 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
   const photos = usePhotos(id);
   const dirty = JSON.stringify(form) !== saved;
 
-  function show({ facts, ...rest }: Loaded & { facts: FactRow[] }) {
-    const next = toForm(rest.row, facts);
+  function show({ facts, points, ...rest }: Loaded & Parts) {
+    const next = toForm(rest.row, facts, points);
     setLoaded(rest);
     setForm(next);
     setSaved(JSON.stringify(next));
@@ -125,7 +140,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
     setErrors(found);
     if (Object.keys(found).length > 0) {
       setMessage({ text: 'فيه حاجات محتاجة تتظبط قبل الحفظ.', bad: true });
-      requestAnimationFrame(() => document.querySelector<HTMLElement>('main [aria-invalid], main fieldset[id^=fact-]:has([role=alert]) input')?.focus());
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('main [aria-invalid], main fieldset[id^=fact-]:has([role=alert]) input, main fieldset[id^=point-]:has([role=alert]) input')?.focus());
       return;
     }
     setBusy(true);
@@ -137,6 +152,7 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
         p_seen: loaded?.row?.updated_at ?? null,
         p_hotel: toRow(form),
         p_facts: toFactRows(form),
+        ...(loaded?.hasPoints && { p_points: toPointRows(form) }),
       });
       if (error) throw error;
       if (id) {
@@ -257,6 +273,14 @@ export function HotelEditor({ id, role }: { id?: string; role: Role }) {
 
             <Section title="فيه إيه في الفندق؟" intro='كل "فيه" أو "مفيش" لازم ليها مصدر وتاريخ.'>
               <FactFields facts={form.facts} errors={errors} today={today} onChange={set('facts')} />
+            </Section>
+
+            <Section title="المميزات والعيوب" intro="من معلومة مسجلة فوق، أو من زيارة مننا. مش من آراء الناس على مواقع تانية.">
+              {loaded.hasPoints ? (
+                <PointFields points={form.points} facts={form.facts} errors={errors} today={today} onChange={set('points')} />
+              ) : (
+                <p className="md:col-span-2">الجزء ده هيشتغل بعد تحديث قاعدة البيانات.</p>
+              )}
             </Section>
 
             {id ? (

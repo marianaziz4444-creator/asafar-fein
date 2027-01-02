@@ -36,8 +36,8 @@ select is_empty($$ select table_name, privilege_type from information_schema.rol
   where table_schema = 'public' and grantee in ('anon', 'PUBLIC') $$, 'visitors have no access to any table');
 select is(array(select p.proname::text from pg_proc p where pronamespace = 'public'::regnamespace
   and has_function_privilege('anon', p.oid, 'execute')
-  and not exists (select from pg_depend d where d.objid = p.oid and d.deptype = 'e')),
-  array['public_hotels'], 'visitors can call one function');
+  and not exists (select from pg_depend d where d.objid = p.oid and d.deptype = 'e') order by 1),
+  array['public_destinations', 'public_hotels'], 'visitors can call only the two public lists');
 
 -- Two-step sign-in and strangers.
 select act.act_as(1, 'aal1');

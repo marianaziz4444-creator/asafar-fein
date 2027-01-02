@@ -57,6 +57,9 @@ export async function currentStep(db: SupabaseClient): Promise<Step> {
 /** Hotel rules refused a change; the database lists what is missing. */
 export const notReady = (error: unknown) => (error as { message?: string } | null)?.message === 'not ready';
 
+/** The site is newer than the database: a table or function is not there yet. */
+export const notInstalled = (error: unknown) => ['PGRST202', 'PGRST205', '42P01'].includes((error as { code?: string } | null)?.code ?? '');
+
 const MESSAGES: Record<string, string> = {
   invalid_credentials: 'الإيميل أو كلمة السر غلط.',
   email_not_confirmed: 'الإيميل ده لسه ما اتأكدش.',

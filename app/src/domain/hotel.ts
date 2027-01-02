@@ -26,6 +26,15 @@ export interface Confirmation {
   on: string;
 }
 
+/** A pro or a con. It rests on a recorded fact or on our own visit, never on reviews (P-12). */
+export interface Point {
+  kind: 'pro' | 'con';
+  text: string;
+  fact?: FactKey;
+  /** ISO date, YYYY-MM-DD. */
+  visitedOn?: string;
+}
+
 export interface Photo {
   /** Up to 1600 pixels wide. */
   src: string;
@@ -55,6 +64,7 @@ export interface Hotel {
   /** Confirmation that the hotel operates now (P-14, second half). */
   recentConfirmation?: Confirmation;
   facts: Partial<Record<FactKey, Fact>>;
+  points?: Point[];
   /** Approved photos of this exact hotel, cover first. */
   photos?: Photo[];
 }

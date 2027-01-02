@@ -1,4 +1,4 @@
-import { FACT_KEYS, type City, type Fact, type FactKey, type FactState, type Hotel } from '@/domain/hotel';
+import { FACT_KEYS, type City, type Fact, type FactKey, type FactState, type Hotel, type Point } from '@/domain/hotel';
 
 /** A hotel as the admin reads it from the database. */
 export interface HotelRow {
@@ -45,6 +45,23 @@ export interface FactForm {
   checkedOn: string;
 }
 
+export interface PointRow {
+  kind: Point['kind'];
+  text: string;
+  fact_key: FactKey | null;
+  visited_on: string | null;
+}
+
+export interface PointForm {
+  kind: Point['kind'];
+  text: string;
+  /** A fact, our own visit, or empty until chosen. */
+  basis: FactKey | 'visit' | '';
+  visitedOn: string;
+}
+
+export const MAX_POINTS = 12;
+
 /** Everything typed in the editor, as text. */
 export interface HotelForm {
   name: string;
@@ -68,13 +85,14 @@ export interface HotelForm {
   confirmationOn: string;
   notes: string;
   facts: Record<FactKey, FactForm>;
+  points: PointForm[];
 }
 
-export type Errors = Partial<Record<keyof HotelForm | `fact.${FactKey}`, string>>;
+export type Errors = Partial<Record<keyof HotelForm | `fact.${FactKey}` | `point.${number}`, string>>;
 
 const emptyFact: FactForm = { state: '', detail: '', source: '', checkedOn: '' };
 
-export function toForm(row?: HotelRow, facts: FactRow[] = []): HotelForm {
+export function toForm(row?: HotelRow, facts: FactRow[] = [], points: PointRow[] = []): HotelForm {
   const saved = new Map(facts.map((f) => [f.key, f]));
   return {
     name: row?.name ?? '',
@@ -103,6 +121,7 @@ export function toForm(row?: HotelRow, facts: FactRow[] = []): HotelForm {
         return [key, f ? { state: f.state, detail: f.detail ?? '', source: f.source ?? '', checkedOn: f.checked_on ?? '' } : emptyFact];
       }),
     ) as Record<FactKey, FactForm>,
+    points: points.map((p) => ({ kind: p.kind, text: p.text, basis: p.fact_key ?? 'visit', visitedOn: p.visited_on ?? '' })),
   };
 }
 
@@ -129,7 +148,7 @@ export function suggestSlug(otherNames: string): string {
 }
 
 const isLink = (text: string) => /^https:\/\/[^\s]+\.[^\s]+$/.test(text.trim());
-const isClaim = (state: string) => state === 'yes' || state === 'no';
+export const isClaim = (state: string) => state === 'yes' || state === 'no';
 
 /** Only what stops a draft from being saved. What stops publishing is decided by the database. */
 export function validate(form: HotelForm, today: string): Errors {
@@ -153,6 +172,13 @@ export function validate(form: HotelForm, today: string): Errors {
     if (!fact.source.trim() || !fact.checkedOn) errors[`fact.${key}`] = 'اكتب المصدر والتاريخ، أو اختار "لسه بنتأكد".';
     else if (fact.checkedOn > today) errors[`fact.${key}`] = 'التاريخ ده لسه ما جاش.';
   }
+  form.points.forEach(({ text, basis, visitedOn }, i) => {
+    if (text.trim().length < 3) errors[`point.${i}`] = 'اكتب الملاحظة، أو شيل السطر.';
+    else if (!basis) errors[`point.${i}`] = 'اختار الملاحظة دي مبنية على إيه.';
+    else if (basis === 'visit' && !visitedOn) errors[`point.${i}`] = 'اكتب تاريخ الزيارة.';
+    else if (basis === 'visit' && visitedOn > today) errors[`point.${i}`] = 'التاريخ ده لسه ما جاش.';
+    else if (basis !== 'visit' && !isClaim(form.facts[basis].state)) errors[`point.${i}`] = 'المعلومة دي ما بقتش "فيه" أو "مفيش". اختار غيرها.';
+  });
   return errors;
 }
 
@@ -202,6 +228,15 @@ export function toFactRows(form: HotelForm): FactRow[] {
   });
 }
 
+export function toPointRows(form: HotelForm): PointRow[] {
+  return form.points.map(({ kind, text, basis, visitedOn }) => ({
+    kind,
+    text: text.trim(),
+    fact_key: basis && basis !== 'visit' ? basis : null,
+    visited_on: basis === 'visit' ? orNull(visitedOn) : null,
+  }));
+}
+
 /** The same shape the public site uses, for the preview. */
 export function toHotel(form: HotelForm): Hotel {
   const row = toRow(form);
@@ -228,5 +263,6 @@ export function toHotel(form: HotelForm): Hotel {
         { state: f.state, detail: f.detail ?? undefined, source: f.source ?? undefined, checkedOn: f.checked_on ?? undefined },
       ]),
     ),
+    points: toPointRows(form).map((p) => ({ kind: p.kind, text: p.text, fact: p.fact_key ?? undefined, visitedOn: p.visited_on ?? undefined })),
   };
 }

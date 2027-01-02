@@ -58,6 +58,7 @@ export function HotelList({ role }: { role: Role }) {
             <dd className="text-2xl font-bold">
               {rows.filter((h) => h.city === city && h.publication === 'published').length} من {TARGET_PER_CITY}
             </dd>
+            <dd><a href={`#/city/${city}`} className="inline-flex min-h-11 items-center underline">مقدمة صفحة {CITY_NAMES[city]}</a></dd>
           </div>
         ))}
       </dl>

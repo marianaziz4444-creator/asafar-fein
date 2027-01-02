@@ -1,4 +1,4 @@
-// Writes src/data/hotels.json, which the pages are built from. It normally asks the
+// Writes src/data/hotels.json and destinations.json, which the pages are built from. It normally asks the
 // database, which answers only with hotels visitors may see. If that fails the build
 // stops and the last good version stays online.
 // Approved photos are copied into public/photos in two sizes, without hidden details such
@@ -11,29 +11,29 @@ const config = JSON.parse(readFileSync('src/supabase.json', 'utf8'));
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? config.url;
 const key = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? config.publishableKey;
 
-async function ask() {
-  const response = await fetch(`${url}/rest/v1/rpc/public_hotels`, {
+async function ask(name) {
+  const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
     method: 'POST',
     headers: { apikey: key, 'content-type': 'application/json' },
     body: '{}',
     signal: AbortSignal.timeout(15000),
   });
+  // The site can be newer than the database for a while, until its update is applied.
+  if (response.status === 404 && name === 'public_destinations') return {};
   if (!response.ok) throw new Error(`The database answered ${response.status}.`);
-  const hotels = await response.json();
-  if (!Array.isArray(hotels)) throw new Error('The database did not answer with a list.');
-  return hotels;
+  return response.json();
 }
 
-async function askPatiently() {
+async function askPatiently(name) {
   for (const seconds of [2, 5, 15]) {
     try {
-      return await ask();
+      return await ask(name);
     } catch (error) {
       console.warn(`${error.message} Trying again in ${seconds} s.`);
       await new Promise((done) => setTimeout(done, seconds * 1000));
     }
   }
-  return ask();
+  return ask(name);
 }
 
 async function savePhoto({ path, alt, credit }) {
@@ -64,7 +64,9 @@ async function savePhotos(photos) {
 }
 
 const file = process.env.HOTELS_FILE;
-const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatiently();
+const hotels = file ? JSON.parse(readFileSync(file, 'utf8')) : await askPatiently('public_hotels');
+if (!Array.isArray(hotels)) throw new Error('The database did not answer with a list.');
+const destinations = file ? JSON.parse(readFileSync('tests/demo-destinations.json', 'utf8')) : await askPatiently('public_destinations');
 rmSync('public/photos', { recursive: true, force: true });
 if (!file) {
   mkdirSync('public/photos', { recursive: true });
@@ -72,4 +74,5 @@ if (!file) {
 }
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/hotels.json', JSON.stringify(hotels, null, 2));
+writeFileSync('src/data/destinations.json', JSON.stringify(destinations, null, 2));
 console.log(`${hotels.length} hotels from ${file ?? 'the database'}.`);

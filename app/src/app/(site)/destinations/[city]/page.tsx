@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { CityIntro } from '@/components/CityIntro';
 import { CityTile } from '@/components/CityTile';
 import { Header } from '@/components/Header';
 import { HotelGrid } from '@/components/HotelGrid';
 import { HotelsPending } from '@/components/HotelsPending';
-import { publicHotels } from '@/lib/catalogue';
+import { cityIntro, publicHotels } from '@/lib/catalogue';
 import { CITIES } from '@/lib/cities';
 import { countHotels } from '@/lib/text';
 
@@ -33,6 +34,7 @@ export default async function CityPage({ params }: Props) {
   const city = await find(params);
   if (!city) notFound();
   const hotels = publicHotels(city.city);
+  const intro = cityIntro(city.city);
 
   return (
     <>
@@ -48,6 +50,7 @@ export default async function CityPage({ params }: Props) {
         </div>
       </div>
       <main id="main" className="wrap">
+        {intro && <div className="pt-8"><CityIntro intro={intro} /></div>}
         <section className="pt-10" aria-labelledby="hotels">
           <h2 id="hotels" className="text-2xl md:text-[28px]">فنادق راجعناها في {city.name}</h2>
           {hotels.length === 0 ? (

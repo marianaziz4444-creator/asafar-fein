@@ -7,6 +7,7 @@ import { CITY_NAMES, countStars, FACT_LABELS, formatDate, Term } from '@/lib/tex
 import { button } from './button';
 import { FactValue } from './FactValue';
 import { HotelPhoto } from './HotelPhoto';
+import { HotelPoints } from './HotelPoints';
 import { PhotoPending } from './PhotoPending';
 
 const MAIN_FACTS: { key: FactKey; Icon: typeof Waves }[] = [
@@ -113,6 +114,8 @@ export function HotelDetails({ hotel }: { hotel: Hotel }) {
             })}
           </dl>
         </section>
+
+        <HotelPoints hotel={hotel} />
 
         {(hotel.address || map) && (
           <section className="mt-9" aria-labelledby="place">

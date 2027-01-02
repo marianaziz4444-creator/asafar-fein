@@ -86,7 +86,34 @@
       }
     ],
     "latitude": 27.1,
-    "longitude": 33.85
+    "longitude": 33.85,
+    "points": [
+      {
+        "kind": "pro",
+        "text": "الشط رملة، فالأولاد ينزلوا المية براحتهم.",
+        "fact": "beach"
+      },
+      {
+        "kind": "pro",
+        "text": "فيه مكان للأولاد يلعبوا فيه.",
+        "fact": "kidsClub"
+      },
+      {
+        "kind": "con",
+        "text": "مفيش توصيل من المطار، فاحسبوا حساب المواصلات.",
+        "fact": "airportTransfer"
+      },
+      {
+        "kind": "con",
+        "text": "المشي للشط بياخد شوية.",
+        "visitedOn": "2026-12-05"
+      },
+      {
+        "kind": "pro",
+        "text": "المفروض السطر ده ما يظهرش.",
+        "fact": "heatedPool"
+      }
+    ]
   },
   {
     "slug": "mawga-demo",

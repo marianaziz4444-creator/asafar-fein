@@ -30,6 +30,10 @@ const FIELDS: Record<string, string> = {
 };
 
 function describe({ table_name, action, before, after }: LogRow): string[] {
+  if (table_name === 'hotel_points') {
+    const point = (after ?? before) as { kind: 'pro' | 'con'; text: string };
+    return [`${point.kind === 'pro' ? 'ميزة' : 'عيب'}${after ? '' : ' اتشال'}: ${point.text}`];
+  }
   if (!after) return [];
   if (table_name === 'hotel_facts') {
     const fact = after as unknown as FactRow;
