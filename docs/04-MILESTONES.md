@@ -63,7 +63,7 @@ Size is relative build effort: S, M or L. Each milestone ends with a review befo
 - [x] Part 2 switched on: second migration applied
 - [ ] First hotel entered by the owner
 - [x] Part 3 built: send for review, publish, suspend and archive from the admin; the site is built from the database; history of changes. The example hotels are gone from the public site
-- [ ] Part 3 switched on: third migration applied; Cloudflare deploy hook added in the admin; one publish and one suspend timed on the live site
+- [ ] Part 3 switched on: third migration applied (done); fourth migration applied, which fixes saving the Cloudflare link; Cloudflare deploy hook added in the admin; one publish and one suspend timed on the live site
 - [ ] Part 4: photos; regular private backups
 - [ ] The 3 verified hotels entered
 
